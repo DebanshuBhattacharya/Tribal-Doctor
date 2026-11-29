@@ -10,7 +10,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="shop.css" />
-<link rel="stylesheet" href="checkout.css" />
+<link rel="stylesheet" href="checkout.css" /> <link rel="stylesheet" href="page-transition.css" />
+
+    <script>
+      document.documentElement.classList.add("js");
+      /* page transition: arriving by link click or Back/Forward, cover the page before first paint */
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (
+          !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          (sessionStorage.getItem("td-page-transition") ||
+            (nav && nav.type === "back_forward"))
+        )
+          document.documentElement.classList.add("pt-arriving");
+      } catch (e) {}
+    </script>
 </head>
 <body>
 
@@ -114,6 +128,7 @@
 </footer>
 
 <script src="data.js"></script>
-<script src="checkout.js"></script>
+<script src="checkout.js"></script>    <script src="page-transition.js"></script>
+
 </body>
 </html>

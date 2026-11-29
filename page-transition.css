@@ -1,0 +1,220 @@
+/* ==========================================================================
+   TRIBAL DOCTOR — PAGE TRANSITION (styles)
+   A forest-green panel sweeps left to right, timed by page-transition.js:
+     idle           panel tucked against the left edge (nothing visible)
+     .is-active     panel expands to the right edge and covers the page
+     .is-revealing  panel retracts towards the right edge, uncovering the page
+     .is-back       (with .is-revealing) it slides back to the left instead
+   Back button: the whole sweep plays mirrored (see "BACK" near the end). Where
+   the browser has no cross-page view transitions, .is-back is the fallback.
+   ========================================================================== */
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 1000; /* above the start-up loader (999) and the navbar (300) */
+  visibility: hidden;
+  pointer-events: none;
+}
+/* soft focus on the outgoing page, ahead of the sweep */
+.page-transition::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+}
+.page-transition-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #183f32;
+  /* clipping (not moving) the panel keeps the leaf still while the edge passes */
+  -webkit-clip-path: inset(0 100% 0 0);
+  clip-path: inset(0 100% 0 0);
+}
+
+/* the leaf */
+.page-transition-mark {
+  width: 34px;
+  height: 34px;
+}
+.page-transition-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: ptBreathe 1.4s ease-in-out infinite alternate;
+}
+@keyframes ptBreathe {
+  to {
+    opacity: 0.55;
+    transform: scale(1.07) rotate(4deg);
+  }
+}
+
+/* 1) covering: left edge to right edge */
+.page-transition.is-active {
+  visibility: visible;
+  pointer-events: auto; /* swallows extra clicks */
+}
+.page-transition.is-active::before {
+  opacity: 1;
+  transition: opacity calc(var(--pt-sweep, 500ms) * 0.6) ease;
+}
+.page-transition.is-active .page-transition-panel {
+  -webkit-clip-path: inset(0 0 0 0);
+  clip-path: inset(0 0 0 0);
+  transition:
+    clip-path var(--pt-sweep, 500ms) var(--pt-ease, ease),
+    -webkit-clip-path var(--pt-sweep, 500ms) var(--pt-ease, ease);
+}
+
+/* 2) revealing: the panel carries on to the right */
+.page-transition.is-revealing {
+  visibility: visible;
+  pointer-events: auto;
+}
+.page-transition.is-revealing .page-transition-panel {
+  -webkit-clip-path: inset(0 0 0 100%);
+  clip-path: inset(0 0 0 100%);
+  transition:
+    clip-path var(--pt-sweep, 500ms) var(--pt-ease, ease),
+    -webkit-clip-path var(--pt-sweep, 500ms) var(--pt-ease, ease);
+}
+
+/* 3) coming back: the panel slides back to the left */
+.page-transition.is-revealing.is-back .page-transition-panel {
+  -webkit-clip-path: inset(0 100% 0 0);
+  clip-path: inset(0 100% 0 0);
+}
+
+.page-transition.is-instant::before,
+.page-transition.is-instant .page-transition-panel {
+  transition: none !important;
+}
+
+/* First paint of the next page (class set by the small script in <head>):
+   same green, same leaf, so nothing flashes between the two pages. */
+html.pt-arriving::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  background: #183f32
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23F3EBDD' stroke-width='1.2'%3E%3Cpath d='M14 2C14 2 6 8 6 16C6 20.4183 9.58172 24 14 24C18.4183 24 22 20.4183 22 16C22 8 14 2 14 2Z'/%3E%3Cpath d='M14 24V14'/%3E%3C/svg%3E")
+    center / 34px 34px no-repeat;
+  /* failsafe: if page-transition.js never runs, uncover the page anyway */
+  animation: ptFailsafe 0s linear 4s forwards;
+}
+@keyframes ptFailsafe {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* arriving: restore scroll position / #anchors instantly, not with a visible glide */
+html.pt-entering {
+  scroll-behavior: auto;
+}
+/* a link tapped in the mobile menu: hold the menu in place under the sweep */
+html.pt-from-menu .mobile-menu {
+  transform: none;
+  visibility: visible;
+  transition: none;
+}
+html.pt-entering .mobile-menu {
+  transition: none;
+}
+
+/* free the main thread for the sweep (the leaf keeps breathing) */
+html.pt-leaving *,
+html.pt-leaving *::before,
+html.pt-leaving *::after {
+  animation-play-state: paused !important;
+}
+html.pt-leaving .page-transition .page-transition-mark svg {
+  animation-play-state: running !important;
+}
+
+/* ==========================================================================
+   BACK: the forward sweep played in reverse
+     1) green comes in from the right and covers the page being left
+     2) it retracts to the left, uncovering the previous page (blur clearing)
+   A view transition keeps a picture of the old page on screen, so this works
+   with the browser's own Back button. page-transition.js adds .pt-back-vt.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+/* the green screen and leaf sit behind the two page pictures */
+html.pt-back-vt::view-transition {
+  background: #183f32
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23F3EBDD' stroke-width='1.2'%3E%3Cstyle%3Eg%7Btransform-origin:14px 14px;animation:b 1.4s ease-in-out infinite alternate%7D@keyframes b%7Bto%7Bopacity:.55;transform:scale(1.07) rotate(4deg)%7D%7D%3C/style%3E%3Cg%3E%3Cpath d='M14 2C14 2 6 8 6 16C6 20.4183 9.58172 24 14 24C18.4183 24 22 20.4183 22 16C22 8 14 2 14 2Z'/%3E%3Cpath d='M14 24V14'/%3E%3C/g%3E%3C/svg%3E")
+    center / 34px 34px no-repeat;
+}
+html.pt-back-vt::view-transition-group(root) {
+  animation: none;
+}
+html.pt-back-vt::view-transition-image-pair(root) {
+  isolation: auto;
+}
+html.pt-back-vt::view-transition-old(root),
+html.pt-back-vt::view-transition-new(root) {
+  mix-blend-mode: normal; /* no cross-fade: only the moving edge */
+}
+html.pt-back-vt::view-transition-old(root) {
+  animation: ptBackCover var(--pt-sweep, 500ms)
+    var(--pt-ease, cubic-bezier(0.76, 0, 0.24, 1)) both;
+}
+html.pt-back-vt::view-transition-new(root) {
+  /* starts after the same 40ms beat the forward direction has */
+  animation:
+    ptBackReveal var(--pt-sweep, 500ms)
+      var(--pt-ease, cubic-bezier(0.76, 0, 0.24, 1))
+      calc(var(--pt-sweep, 500ms) + 40ms) both,
+    /* the soft focus, reversed: same length and mirrored "ease" curve */
+    ptBackFocus calc(var(--pt-sweep, 500ms) * 0.6)
+      cubic-bezier(0.75, 0, 0.75, 0.9)
+      calc(var(--pt-sweep, 500ms) * 1.4 + 40ms) both;
+}
+@keyframes ptBackCover {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes ptBackReveal {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes ptBackFocus {
+  from {
+    filter: blur(5px);
+  }
+  to {
+    filter: blur(0);
+  }
+}
+/* none of the other screens may show up inside the incoming page's picture */
+html.pt-back-vt .page-transition,
+html.pt-back-vt #loader,
+html.pt-back-vt::before {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition,
+  html.pt-arriving::before {
+    display: none;
+  }
+}

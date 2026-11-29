@@ -112,4 +112,11 @@ dt{font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.04em}dd{m
 .static .stage,.static .stage.over{position:relative;visibility:visible;inset:auto;width:auto;color:var(--ink);align-items:flex-start}
 .static .over .label,.static .over dt{color:var(--muted)}.static .over .sci{color:var(--moss)}
 .static .flow-line{transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}/* Hide scrollbar but keep scrolling functional */
+html {
+  scrollbar-width: none; /* Firefox */
+}
+
+html::-webkit-scrollbar {
+  display: none; /* Chrome, Edge, Safari */
+}

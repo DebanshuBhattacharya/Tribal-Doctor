@@ -100,3 +100,11 @@
 .success-row span:last-child{ font-weight:700; color: var(--charcoal); text-align:right; }
 
 .success-wrap .btn{ margin-top: 32px; }
+/* Hide scrollbar but keep scrolling functional */
+html {
+  scrollbar-width: none; /* Firefox */
+}
+
+html::-webkit-scrollbar {
+  display: none; /* Chrome, Edge, Safari */
+}

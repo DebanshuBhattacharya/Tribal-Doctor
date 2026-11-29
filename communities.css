@@ -156,4 +156,11 @@ html:not(.js) .how-imgs img:not(:first-child),.how-imgs.flow img:not(:first-chil
  .pass{margin:0 auto}.paths{grid-template-columns:1fr}
 }
 @media (max-width:560px){.pass{grid-template-columns:1fr}.pass-leaf{max-width:110px}.stamp{right:.4rem}}
-@media (prefers-reduced-motion:reduce){.strip-track,.hero-hint i::after{animation:none}.cursor-dot{display:none}}
+@media (prefers-reduced-motion:reduce){.strip-track,.hero-hint i::after{animation:none}.cursor-dot{display:none}}/* Hide scrollbar but keep scrolling functional */
+html {
+  scrollbar-width: none; /* Firefox */
+}
+
+html::-webkit-scrollbar {
+  display: none; /* Chrome, Edge, Safari */
+}

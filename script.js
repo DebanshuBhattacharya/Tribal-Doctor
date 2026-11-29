@@ -390,45 +390,6 @@
     }
   }
 
-  /* ---------------- SUSTAINABILITY ---------------- */
-  function initSustainabilityAnimation() {
-    return; // handled by premium.js
-    if (!canAnimate || !$(".sustainability")) return;
-
-    const trigger = {
-      trigger: ".sustainability",
-      start: "top 60%",
-      once: true,
-    };
-    gsap.fromTo(
-      ".sus-media",
-      { clipPath: "inset(100% 0% 0% 0%)" },
-      {
-        clipPath: "inset(0% 0% 0% 0%)",
-        duration: 1.3,
-        ease: "power3.inOut",
-        scrollTrigger: trigger,
-      },
-    );
-    gsap.fromTo(
-      ".sus-media img",
-      { scale: 1.15 },
-      { scale: 1, duration: 1.8, ease: "power2.out", scrollTrigger: trigger },
-    );
-    gsap.fromTo(
-      ".sus-item",
-      { opacity: 0, y: 18 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.7,
-        stagger: 0.12,
-        ease: "power2.out",
-        scrollTrigger: { ...trigger, start: "top 50%" },
-      },
-    );
-  }
-
   /* ---------------- FINAL CTA (closing editorial page) ----------------
      Rules draw in, the headline rises line by line, the plate is drawn, then the copy and button
      arrive. Start states are set here (never in CSS) so the section is fully visible if GSAP fails;
@@ -579,50 +540,6 @@
     );
   }
 
-  /* ---------------- PRODUCT CARD INTERACTIONS ---------------- */
-  function initProductInteractions() {
-    // handled primarily via CSS hover states; JS reserved for future
-    // richer interactions (quick-view, wishlist, etc.) on later pages.
-  }
-
-  /* ---------------- COUNTERS (generic, reusable) ---------------- */
-  function initCounters() {
-    // This function stays as the general hook for future numeric counters
-    // (e.g. stats on About / Communities pages). The plant-identify section
-    // has its own real (non-demo) logic further down this file.
-  }
-
-  /* ---------------- MAGNETIC BUTTONS ---------------- */
-  function initMagneticButtons() {
-    return; // magnetic buttons disabled
-    if (!canAnimate || window.matchMedia("(pointer: coarse)").matches) return;
-
-    $$("[data-magnetic]").forEach((el) => {
-      let bounds;
-      const strength = 0.28;
-
-      const onEnter = () => (bounds = el.getBoundingClientRect());
-      const onMove = (e) => {
-        if (!bounds) bounds = el.getBoundingClientRect();
-        const relX = e.clientX - (bounds.left + bounds.width / 2);
-        const relY = e.clientY - (bounds.top + bounds.height / 2);
-        gsap.to(el, {
-          x: relX * strength,
-          y: relY * strength,
-          duration: 0.4,
-          ease: "power2.out",
-        });
-      };
-      const onLeave = () => {
-        gsap.to(el, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1, 0.4)" });
-      };
-
-      el.addEventListener("mouseenter", onEnter);
-      el.addEventListener("mousemove", onMove);
-      el.addEventListener("mouseleave", onLeave);
-    });
-  }
-
   /* ---------------- CURSOR FOLLOW (desktop only, tasteful) ---------------- */
   function initCursor() {
     if (!canAnimate || window.matchMedia("(pointer: coarse)").matches) return;
@@ -657,12 +574,12 @@
     const playHero = initHeroAnimations();
     initScrollAnimations();
     initPassportTimeline();
-    initProductInteractions();
-    initSustainabilityAnimation();
+    // initProductInteractions();
+    // initSustainabilityAnimation();
     initScanxAnimation();
     initFinalCtaAnimation();
-    initCounters();
-    initMagneticButtons();
+    // initCounters();
+    // initMagneticButtons();
     initCursor();
 
     return playHero;
@@ -737,15 +654,15 @@
     eyebrows.forEach((el) => io.observe(el));
   } else eyebrows.forEach((el) => el.classList.add("is-in"));
 
-  /* ---- hero photos: if one fails to load, hide the broken-image icon and alt text ---- */
-  const heroImgs = $$("#heroVisualMain img, #heroVisualSecondary img");
-  const checkImgs = () =>
-    heroImgs.forEach((im) => {
-      if (im.complete && im.naturalWidth === 0) im.style.visibility = "hidden";
-    });
-  heroImgs.forEach((im) => im.addEventListener("error", checkImgs));
-  checkImgs();
-  window.addEventListener("load", () => setTimeout(checkImgs, 50));
+  // /* ---- hero photos: if one fails to load, hide the broken-image icon and alt text ---- */
+  // const heroImgs = $$("#heroVisualMain img, #heroVisualSecondary img");
+  // const checkImgs = () =>
+  //   heroImgs.forEach((im) => {
+  //     if (im.complete && im.naturalWidth === 0) im.style.visibility = "hidden";
+  //   });
+  // heroImgs.forEach((im) => im.addEventListener("error", checkImgs));
+  // checkImgs();
+  // window.addEventListener("load", () => setTimeout(checkImgs, 50));
 
   /* ---- hero: perspective tunnel (cards fly toward the camera as you scroll) ---- */
   function initTunnel() {
@@ -1158,7 +1075,7 @@
     // then reveal the content in order while the visitor scrolls through it.
     const dwell = (sel, extraVh, build, onUpdate) => {
       const sec = $(sel);
-      if (!sec) return;
+      if (!sec) return () => {};
       const wrap = document.createElement("div");
       wrap.className = "dwell";
       while (sec.firstChild) wrap.appendChild(sec.firstChild);
@@ -1169,14 +1086,24 @@
         defaults: { ease: "power2.out" },
         scrollTrigger: {
           trigger: sec,
-          start: "top 65%",
+          start: "top 55%", // reveal while the stage is rising into view, so it is seen
           end: "bottom bottom",
           scrub: 0.7,
+          invalidateOnRefresh: true,
           onUpdate: onUpdate ? (self) => onUpdate(self.progress) : undefined,
         },
       });
       tl.to({}, { duration: 1 }, 0); // timeline always spans the full scroll
       build(tl);
+      // undo everything so the section can be rebuilt after a zoom / resize
+      return () => {
+        if (tl.scrollTrigger) tl.scrollTrigger.kill();
+        tl.kill();
+        while (wrap.firstChild) sec.insertBefore(wrap.firstChild, wrap);
+        wrap.remove();
+        sec.classList.remove("is-dwell");
+        sec.style.height = "";
+      };
     };
     const drift = (tl, sel) =>
       tl.fromTo(
@@ -1186,40 +1113,56 @@
         0,
       );
 
-    if (wide) {
-      dwell(".why", 150, (tl) => {
+    // Layout is chosen by width only (not height), so it also works at 100% / 80%
+    // browser zoom on short laptop screens. matchMedia rebuilds it when zoom
+    // changes the breakpoint, and reverts it cleanly.
+    const slowMM = gsap.matchMedia();
+    slowMM.add("(min-width: 1025px)", () => {
+      const undoWhy = dwell(".why", 90, (tl) => {
+        // ---- speed controls (timeline runs 0 -> 1 across the whole scroll) ----
+        // REVEAL: how much of the scroll the photo mask takes (bigger = slower)
+        // The other numbers are start times of each step.
+        const REVEAL = 0.4;
         const words = splitWords($(".why-statement"));
         gsap.set(words, { opacity: 0.14 });
         tl.fromTo(
           ".why-media",
-          { clipPath: "inset(100% 0% 0% 0%)" },
+          { clipPath: "inset(100% 0% 0% 0% round 0 0 24px 24px)" },
           {
-            clipPath: "inset(0% 0% 0% 0%)",
-            duration: 0.2,
-            ease: "power3.inOut",
+            clipPath: "inset(0% 0% 0% 0% round 0 0 24px 24px)",
+            duration: REVEAL,
+            ease: "power2.inOut",
           },
+          0,
+        );
+        // photo settles in and keeps a slow drift for the whole scroll;
+        // it is always larger than its frame, so no empty bands can show
+        tl.fromTo(
+          ".why-media img",
+          { scale: 1.22 },
+          { scale: 1.04, ease: "none", duration: 1 },
           0,
         );
         tl.fromTo(
           words,
           { opacity: 0.14 },
           { opacity: 1, stagger: 0.025, duration: 0.06, ease: "none" },
-          0.12,
+          REVEAL * 0.6,
         );
         tl.to(
           ".why-line path",
           { strokeDashoffset: 0, duration: 0.1, ease: "none" },
-          0.56,
+          0.5,
         );
         tl.fromTo(
           ".why-text",
           { opacity: 0, y: 16 },
-          { opacity: 1, y: 0, stagger: 0.16, duration: 0.14 },
-          0.66,
+          { opacity: 1, y: 0, stagger: 0.12, duration: 0.15 },
+          0.6,
         );
       });
 
-      dwell(".sustainability", 90, (tl) => {
+      const undoSus = dwell(".sustainability", 90, (tl) => {
         tl.fromTo(
           ".sus-media",
           { clipPath: "inset(100% 0% 0% 0%)" },
@@ -1250,12 +1193,17 @@
           0.3,
         );
       });
-    } else {
+      return () => {
+        undoWhy();
+        undoSus();
+      };
+    });
+    slowMM.add("(max-width: 1024px)", () => {
       // small screens: plain flow, everything simply visible
       gsap.set(".why-text", { opacity: 1, y: 0 });
       gsap.set(".why-line path", { strokeDashoffset: 0 });
       gsap.set(".why-media", { clipPath: "none" });
-    }
+    });
 
     /* ================== COMMUNITY (editorial collage reveal, no pinning) ==================
        Start states are set here, not in CSS, so the section stays visible if GSAP fails.
@@ -1612,4 +1560,26 @@
       });
     });
   });
+})();
+
+/* ==========================================================================
+   PERFORMANCE — pause looping animations in sections that are off-screen
+   (style.css pauses everything inside an .is-offscreen section).
+   ========================================================================== */
+(function () {
+  "use strict";
+  if (!("IntersectionObserver" in window)) return;
+  const targets = document.querySelectorAll(
+    "section, .hero, .trust-strip, .footer",
+  );
+  if (!targets.length) return;
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((en) =>
+        en.target.classList.toggle("is-offscreen", !en.isIntersecting),
+      );
+    },
+    { rootMargin: "120px 0px 120px 0px" },
+  );
+  targets.forEach((t) => io.observe(t));
 })();

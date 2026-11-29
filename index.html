@@ -15,19 +15,34 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="page-transition.css" />
 
     <script>
       document.documentElement.classList.add("js");
+      /* page transition: arriving by link click or Back/Forward, cover the page before first paint */
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (
+          !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          (sessionStorage.getItem("td-page-transition") ||
+            (nav && nav.type === "back_forward"))
+        )
+          document.documentElement.classList.add("pt-arriving");
+      } catch (e) {}
     </script>
-    <link
+    <!-- <link
       rel="preload"
       as="image"
       href="https://images.openai.com/static-rsc-4/CGyh6lptEU0hE21GaBCSlsBBdx5t-6vWUN4QZis_bVqwU6tfuBptSFlazR0adXsZG0UQ2PXtBk9wmgpmiLz27SfoTAL88G3Fq3FMRDongK8O-IEB8-T5tCBjMomR6JilPo6QK1waXoRtiQfjiFQTbatksUYnB_xnYzdDnjGNXkBLLtsYI0Zo_mK1JDTvEpcx?purpose=fullsize"
       media="(min-width: 769px)"
       fetchpriority="high"
-    />
+    /> -->
     <link rel="stylesheet" href="style.css" />
+    <script src="page-transition.js"></script>
+
     <meta name="theme-color" content="#0F2A21" />
+
+    
   </head>
   <body>
     <!-- ============ LOADER ============ -->
@@ -141,7 +156,7 @@
       </div>
     </div>
 
-    <main>
+    <main id="main">
       <!-- ============ HERO ============ -->
       <section class="hero" id="hero">
         <div class="hero-grid">
@@ -221,6 +236,8 @@
             <img
               src="https://images.openai.com/static-rsc-4/87suhtjEMJZwQga8h3k2ET7X5mtD8hm2ZzWh78xTaMDBKOXf0DpqdvF3PuAmx9dll10sFohIvKH6HuOiK3IVPedFof-Xx7SnpkP0TE538kIYrIipDeIkly0BjcEFfadSSo_aryDxbiBR2bDDF9vQoMacgh1J8_2bIxEsqscImik?purpose=inline"
               alt="Hands gathering dried medicinal herbs"
+              width="800"
+              height="1000"
             />
           </div>
           <div class="why-copy">
@@ -296,6 +313,7 @@
                     height="1000"
                     fetchpriority="high"
                     decoding="async"
+                    loading="lazy"
                     style="object-position: 50% 30%"
                   />
                 </div>
@@ -333,10 +351,10 @@
                 <b>FIELD OBSERVATION</b>
               </p>
               <p class="story-note n2" data-depth="0.16">
-                [TRADITIONAL KNOWLEDGE]
+                Traditional knowledge
               </p>
               <p class="story-note n3" data-depth="0.2">
-                [COMMUNITY CONTRIBUTION]
+                Community contribution
               </p>
             </div>
             <div class="story-chapter c3">
@@ -701,161 +719,133 @@
               </a>
             </li>
           </ul>
-
         </div>
       </section>
 
-     
-<!-- ============ AI PLANT IDENTIFICATION ============ -->
-<section class="identify" id="identify" aria-labelledby="idv-title">
-  <div class="idv-inner">
+      <!-- ============ AI PLANT IDENTIFICATION ============ -->
+      <section class="identify" id="identify" aria-labelledby="idv-title">
+        <div class="idv-inner">
+          <!-- TOP: HEADLINE + DESCRIPTION -->
+          <div class="idv-copy">
+            <p class="eyebrow idv-eyebrow">AI-powered plant identification</p>
 
-    <!-- TOP: HEADLINE + DESCRIPTION -->
-    <div class="idv-copy">
+            <h2 class="idv-title" id="idv-title">
+              <span class="idv-line">
+                <span>One photograph.</span>
+              </span>
+              <span class="idv-line idv-em">
+                <span>A world of knowledge.</span>
+              </span>
+            </h2>
 
-      <p class="eyebrow idv-eyebrow">
-        AI-powered plant identification
-      </p>
-
-      <h2 class="idv-title" id="idv-title">
-        <span class="idv-line">
-          <span>One photograph.</span>
-        </span>
-        <span class="idv-line idv-em">
-          <span>A world of knowledge.</span>
-        </span>
-      </h2>
-
-      <p class="idv-desc">
-        Identify a plant, then explore its traditional uses and origins.
-      </p>
-
-    </div>
-
-    <!-- BOTTOM LEFT: BOTANICAL PHOTOGRAPH -->
-    <figure class="idv-media" id="idvMedia">
-
-      <div class="idv-frame" id="idvFrame">
-
-        <img
-          class="idv-photo"
-          src="https://commons.wikimedia.org/wiki/Special:FilePath/Holy_Basil_edit2.jpg?width=1100"
-          alt="Holy basil (Ocimum tenuiflorum) in flower"
-          width="1100"
-          height="1605"
-          loading="lazy"
-          decoding="async"
-          style="object-position: 50% 42%"
-        />
-
-        <div class="idv-scan" aria-hidden="true"></div>
-
-        <span class="idv-corner idv-c-tl" aria-hidden="true"></span>
-        <span class="idv-corner idv-c-tr" aria-hidden="true"></span>
-        <span class="idv-corner idv-c-bl" aria-hidden="true"></span>
-        <span class="idv-corner idv-c-br" aria-hidden="true"></span>
-
-      </div>
-
-      <figcaption class="idv-label">
-        <span class="idv-label-dot" aria-hidden="true"></span>
-        Specimen 001 / Botanical archive
-      </figcaption>
-
-    </figure>
-
-    <!-- BOTTOM RIGHT: IDENTIFICATION RESULT + CTA -->
-    <div class="idv-result">
-
-      <article
-        class="idv-card"
-        id="idvCard"
-        aria-label="Sample AI identification result, shown for illustration"
-      >
-
-        <header class="idv-card-head">
-
-          <span class="idv-card-label">
-            <i class="idv-pulse" aria-hidden="true"></i>
-            AI identification preview
-          </span>
-
-          <span class="idv-badge">Sample result</span>
-
-        </header>
-
-        <div class="idv-card-main">
-
-          <img
-            class="idv-thumb"
-            src="https://commons.wikimedia.org/wiki/Special:FilePath/Holy_Basil_edit2.jpg?width=240"
-            alt=""
-            width="64"
-            height="64"
-            loading="lazy"
-            decoding="async"
-          />
-
-          <div class="idv-names">
-            <h3>Holy Basil</h3>
-            <p class="idv-latin">Ocimum tenuiflorum</p>
+            <p class="idv-desc">
+              Identify a plant, then explore its traditional uses and origins.
+            </p>
           </div>
 
-          <p class="idv-score" aria-label="Confidence 98 percent">
-            <span class="idv-score-num" id="idvScoreNum">98</span>
-            <span class="idv-score-unit">%</span>
-          </p>
+          <!-- BOTTOM LEFT: BOTANICAL PHOTOGRAPH -->
+          <figure class="idv-media" id="idvMedia">
+            <div class="idv-frame" id="idvFrame">
+              <img
+                class="idv-photo"
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Holy_Basil_edit2.jpg?width=1100"
+                alt="Holy basil (Ocimum tenuiflorum) in flower"
+                width="1100"
+                height="1605"
+                loading="lazy"
+                decoding="async"
+                style="object-position: 50% 42%"
+              />
 
+              <div class="idv-scan" aria-hidden="true"></div>
+
+              <span class="idv-corner idv-c-tl" aria-hidden="true"></span>
+              <span class="idv-corner idv-c-tr" aria-hidden="true"></span>
+              <span class="idv-corner idv-c-bl" aria-hidden="true"></span>
+              <span class="idv-corner idv-c-br" aria-hidden="true"></span>
+            </div>
+
+            <figcaption class="idv-label">
+              <span class="idv-label-dot" aria-hidden="true"></span>
+              Specimen 001 / Botanical archive
+            </figcaption>
+          </figure>
+
+          <!-- BOTTOM RIGHT: IDENTIFICATION RESULT + CTA -->
+          <div class="idv-result">
+            <article
+              class="idv-card"
+              id="idvCard"
+              aria-label="Sample AI identification result, shown for illustration"
+            >
+              <header class="idv-card-head">
+                <span class="idv-card-label">
+                  <i class="idv-pulse" aria-hidden="true"></i>
+                  AI identification preview
+                </span>
+
+                <span class="idv-badge">Sample result</span>
+              </header>
+
+              <div class="idv-card-main">
+                <img
+                  class="idv-thumb"
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Holy_Basil_edit2.jpg?width=240"
+                  alt=""
+                  width="64"
+                  height="64"
+                  loading="lazy"
+                  decoding="async"
+                />
+
+                <div class="idv-names">
+                  <h3>Holy Basil</h3>
+                  <p class="idv-latin">Ocimum tenuiflorum</p>
+                </div>
+
+                <p class="idv-score" aria-label="Confidence 98 percent">
+                  <span class="idv-score-num" id="idvScoreNum">98</span>
+                  <span class="idv-score-unit">%</span>
+                </p>
+              </div>
+
+              <div class="idv-meter">
+                <span class="idv-meter-label"> Identification confidence </span>
+
+                <div class="idv-bar" aria-hidden="true">
+                  <span class="idv-bar-fill" id="idvBarFill"></span>
+                </div>
+              </div>
+
+              <div class="idv-info">
+                <div class="idv-info-block">
+                  <h4>Traditional Uses</h4>
+                  <p>Explore plant knowledge.</p>
+                </div>
+
+                <div class="idv-info-block">
+                  <h4>Plant Origin</h4>
+                  <p>Explore its origins.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- CTA -->
+            <div class="idv-actions">
+              <a
+                href="identify.html"
+                class="btn btn-primary idv-cta"
+                id="identifyButton"
+              >
+                <span>
+                  Explore AI Identification
+                  <span aria-hidden="true">&#8599;</span>
+                </span>
+              </a>
+            </div>
+          </div>
         </div>
-
-        <div class="idv-meter">
-
-          <span class="idv-meter-label">
-            Identification confidence
-          </span>
-
-          <div class="idv-bar" aria-hidden="true">
-            <span class="idv-bar-fill" id="idvBarFill"></span>
-          </div>
-
-        </div>
-
-        <div class="idv-info">
-
-          <div class="idv-info-block">
-            <h4>Traditional Uses</h4>
-            <p>Explore plant knowledge.</p>
-          </div>
-
-          <div class="idv-info-block">
-            <h4>Plant Origin</h4>
-            <p>Explore its origins.</p>
-          </div>
-
-        </div>
-
-      </article>
-
-      <!-- CTA -->
-      <div class="idv-actions">
-
-        <a
-          href="identify.html"
-          class="btn btn-primary idv-cta"
-          id="identifyButton"
-        >
-          <span>
-            Explore AI Identification
-            <span aria-hidden="true">&#8599;</span>
-          </span>
-        </a>
-
-      </div>
-
-    </div>
-
-  </div>
-</section>
+      </section>
 
       <!-- ============ MEDICINE × HERB CHECK (teaser for scan-medicine.html) ============ -->
       <section class="scx" id="interactions" aria-labelledby="scx-title">
@@ -864,7 +854,9 @@
             <div class="scx-glow" aria-hidden="true"></div>
 
             <header class="scx-head">
-              <p class="eyebrow eyebrow-light scx-eyebrow">Medicine × Herb Check</p>
+              <p class="eyebrow eyebrow-light scx-eyebrow">
+                Medicine × Herb Check
+              </p>
               <h2 class="scx-title" id="scx-title">
                 Herbs and medicine.<br /><em>Do they mix?</em>
               </h2>
@@ -873,7 +865,9 @@
                 see which traditional herbs to be careful with, and the research
                 behind each one.
               </p>
-              <p class="scx-hint" aria-hidden="true"><span></span>Scroll to try it</p>
+              <p class="scx-hint" aria-hidden="true">
+                <span></span>Scroll to try it
+              </p>
             </header>
 
             <div class="scx-stage">
@@ -886,7 +880,10 @@
                       <h3 class="scx-step-title">Snap your medicine</h3>
                     </div>
                     <div class="scx-step-body">
-                      <p>Photograph the strip, bottle or box. No typing, no guessing at spellings.</p>
+                      <p>
+                        Photograph the strip, bottle or box. No typing, no
+                        guessing at spellings.
+                      </p>
                     </div>
                   </li>
                   <li class="scx-step">
@@ -895,7 +892,10 @@
                       <h3 class="scx-step-title">We read the label</h3>
                     </div>
                     <div class="scx-step-body">
-                      <p>AI finds the medicine and its active ingredient, the part that decides how it can interact.</p>
+                      <p>
+                        AI finds the medicine and its active ingredient, the
+                        part that decides how it can interact.
+                      </p>
                     </div>
                   </li>
                   <li class="scx-step">
@@ -904,7 +904,10 @@
                       <h3 class="scx-step-title">See which herbs to watch</h3>
                     </div>
                     <div class="scx-step-body">
-                      <p>Get a short list of herbs that may interact, ordered by how much caution the research suggests.</p>
+                      <p>
+                        Get a short list of herbs that may interact, ordered by
+                        how much caution the research suggests.
+                      </p>
                     </div>
                   </li>
                   <li class="scx-step">
@@ -913,50 +916,123 @@
                       <h3 class="scx-step-title">Understand why</h3>
                     </div>
                     <div class="scx-step-body">
-                      <p>Every flag comes with a plain-language summary and its research, so you can talk to your doctor with confidence.</p>
+                      <p>
+                        Every flag comes with a plain-language summary and its
+                        research, so you can talk to your doctor with
+                        confidence.
+                      </p>
                     </div>
                   </li>
                 </ol>
                 <div class="scx-cta">
-                  <a href="scan-medicine.html" class="btn btn-primary-light"><span>Scan your medicine ↗</span></a>
+                  <a href="scan-medicine.html" class="btn btn-primary-light"
+                    ><span>Scan your medicine ↗</span></a
+                  >
                 </div>
               </div>
 
               <div class="scx-device">
-                <span class="scx-float scx-f1 is-on" data-step="0"><i></i>No typing. Just a photo.</span>
-                <span class="scx-float scx-f2" data-step="1"><i></i>Active ingredient found</span>
-                <span class="scx-float scx-f3" data-step="2"><i></i>Ranked by caution level</span>
-                <span class="scx-float scx-f4" data-step="3"><i></i>Backed by research</span>
+                <span class="scx-float scx-f1 is-on" data-step="0"
+                  ><i></i>No typing. Just a photo.</span
+                >
+                <span class="scx-float scx-f2" data-step="1"
+                  ><i></i>Active ingredient found</span
+                >
+                <span class="scx-float scx-f3" data-step="2"
+                  ><i></i>Ranked by caution level</span
+                >
+                <span class="scx-float scx-f4" data-step="3"
+                  ><i></i>Backed by research</span
+                >
 
-                <div class="scx-phone" role="img" aria-label="Preview of the medicine scanner: photograph a medicine, see its active ingredient, then see which herbs may interact with it and why.">
+                <div
+                  class="scx-phone"
+                  role="img"
+                  aria-label="Preview of the medicine scanner: photograph a medicine, see its active ingredient, then see which herbs may interact with it and why."
+                >
                   <span class="scx-notch" aria-hidden="true"></span>
                   <div class="scx-screens" aria-hidden="true">
-
                     <!-- screen 1 · camera -->
                     <div class="scx-screen scx-s1">
-                      <div class="scx-camtop"><span>Scan medicine</span><i>Live</i></div>
+                      <div class="scx-camtop">
+                        <span>Scan medicine</span><i>Live</i>
+                      </div>
                       <div class="scx-viewfinder">
                         <svg class="scx-strip" viewBox="0 0 360 220">
-                          <rect x="4" y="8" width="344" height="200" rx="12" fill="#D9CDB8" stroke="#B8AB92" stroke-width="1.2" />
-                          <g stroke="#C4B8A0" stroke-width="1" stroke-dasharray="3 4"><path d="M92 8v200M178 8v200M264 8v200" /></g>
+                          <rect
+                            x="4"
+                            y="8"
+                            width="344"
+                            height="200"
+                            rx="12"
+                            fill="#D9CDB8"
+                            stroke="#B8AB92"
+                            stroke-width="1.2"
+                          />
+                          <g
+                            stroke="#C4B8A0"
+                            stroke-width="1"
+                            stroke-dasharray="3 4"
+                          >
+                            <path d="M92 8v200M178 8v200M264 8v200" />
+                          </g>
                           <g fill="#EBE2D0" stroke="#B8AB92" stroke-width="1.2">
-                            <circle cx="48" cy="56" r="27" /><circle cx="135" cy="56" r="27" /><circle cx="221" cy="56" r="27" /><circle cx="307" cy="56" r="27" />
-                            <circle cx="48" cy="160" r="27" /><circle cx="135" cy="160" r="27" /><circle cx="221" cy="160" r="27" /><circle cx="307" cy="160" r="27" />
+                            <circle cx="48" cy="56" r="27" />
+                            <circle cx="135" cy="56" r="27" />
+                            <circle cx="221" cy="56" r="27" />
+                            <circle cx="307" cy="56" r="27" />
+                            <circle cx="48" cy="160" r="27" />
+                            <circle cx="135" cy="160" r="27" />
+                            <circle cx="221" cy="160" r="27" />
+                            <circle cx="307" cy="160" r="27" />
                           </g>
                           <g fill="#F3EBDD" stroke="#CFC3AB" stroke-width="1">
-                            <circle cx="48" cy="56" r="19" /><circle cx="135" cy="56" r="19" /><circle cx="221" cy="56" r="19" /><circle cx="307" cy="56" r="19" />
-                            <circle cx="48" cy="160" r="19" /><circle cx="135" cy="160" r="19" /><circle cx="221" cy="160" r="19" /><circle cx="307" cy="160" r="19" />
+                            <circle cx="48" cy="56" r="19" />
+                            <circle cx="135" cy="56" r="19" />
+                            <circle cx="221" cy="56" r="19" />
+                            <circle cx="307" cy="56" r="19" />
+                            <circle cx="48" cy="160" r="19" />
+                            <circle cx="135" cy="160" r="19" />
+                            <circle cx="221" cy="160" r="19" />
+                            <circle cx="307" cy="160" r="19" />
                           </g>
-                          <g fill="#26332D" font-family="Manrope, sans-serif" font-weight="700" font-size="13" letter-spacing="2">
+                          <g
+                            fill="#26332D"
+                            font-family="Manrope, sans-serif"
+                            font-weight="700"
+                            font-size="13"
+                            letter-spacing="2"
+                          >
                             <text x="22" y="108">METFORMIN · 500 mg</text>
                           </g>
-                          <g fill="#55625A" font-family="Manrope, sans-serif" font-size="6.5" letter-spacing="1.6" opacity=".75">
-                            <text x="22" y="120">BATCH 000000 · EXP 00/0000</text>
+                          <g
+                            fill="#55625A"
+                            font-family="Manrope, sans-serif"
+                            font-size="6.5"
+                            letter-spacing="1.6"
+                            opacity=".75"
+                          >
+                            <text x="22" y="120">
+                              BATCH 000000 · EXP 00/0000
+                            </text>
                           </g>
-                          <rect class="scx-detect" x="14" y="92" width="226" height="34" rx="3" fill="none" stroke="#E98570" stroke-width="2.2" pathLength="1" />
+                          <rect
+                            class="scx-detect"
+                            x="14"
+                            y="92"
+                            width="226"
+                            height="34"
+                            rx="3"
+                            fill="none"
+                            stroke="#E98570"
+                            stroke-width="2.2"
+                            pathLength="1"
+                          />
                         </svg>
-                        <span class="scx-corner scx-c-tl"></span><span class="scx-corner scx-c-tr"></span>
-                        <span class="scx-corner scx-c-bl"></span><span class="scx-corner scx-c-br"></span>
+                        <span class="scx-corner scx-c-tl"></span
+                        ><span class="scx-corner scx-c-tr"></span>
+                        <span class="scx-corner scx-c-bl"></span
+                        ><span class="scx-corner scx-c-br"></span>
                         <span class="scx-sweep"></span>
                         <span class="scx-tag">Label detected</span>
                       </div>
@@ -966,15 +1042,25 @@
 
                     <!-- screen 2 · recognition -->
                     <div class="scx-screen scx-s2">
-                      <div class="scx-appbar"><span>Recognised</span><span class="scx-check">✓</span></div>
+                      <div class="scx-appbar">
+                        <span>Recognised</span><span class="scx-check">✓</span>
+                      </div>
                       <h4 class="scx-med">Metformin</h4>
                       <p class="scx-medsub">500 mg · Tablet</p>
                       <dl class="scx-facts">
-                        <div><dt>Active ingredient</dt><dd>Metformin hydrochloride</dd></div>
-                        <div><dt>Commonly used for</dt><dd>Type 2 diabetes</dd></div>
+                        <div>
+                          <dt>Active ingredient</dt>
+                          <dd>Metformin hydrochloride</dd>
+                        </div>
+                        <div>
+                          <dt>Commonly used for</dt>
+                          <dd>Type 2 diabetes</dd>
+                        </div>
                       </dl>
                       <div class="scx-checking">
-                        <span class="scx-checking-label">Checking herbs against research</span>
+                        <span class="scx-checking-label"
+                          >Checking herbs against research</span
+                        >
                         <span class="scx-bar"><i></i></span>
                         <p class="scx-found">3 herbs worth knowing about</p>
                       </div>
@@ -982,37 +1068,101 @@
 
                     <!-- screen 3 · herb list -->
                     <div class="scx-screen scx-s3">
-                      <div class="scx-appbar"><span>Herbs and Metformin</span></div>
+                      <div class="scx-appbar">
+                        <span>Herbs and Metformin</span>
+                      </div>
                       <ul class="scx-herbs">
                         <li class="scx-herb">
-                          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Neem_%28Azadirachta_indica%29_in_Hyderabad_W_IMG_6976.jpg?width=200" alt="" width="200" height="200" loading="lazy" decoding="async" />
-                          <div><strong>Neem</strong><p>May add to blood-sugar lowering.</p><span class="scx-chip warn">Use caution</span></div>
+                          <img
+                            src="https://commons.wikimedia.org/wiki/Special:FilePath/Neem_%28Azadirachta_indica%29_in_Hyderabad_W_IMG_6976.jpg?width=200"
+                            alt=""
+                            width="200"
+                            height="200"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <div>
+                            <strong>Neem</strong>
+                            <p>May add to blood-sugar lowering.</p>
+                            <span class="scx-chip warn">Use caution</span>
+                          </div>
                         </li>
                         <li class="scx-herb">
-                          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Holy_Basil_edit2.jpg?width=200" alt="" width="200" height="200" loading="lazy" decoding="async" />
-                          <div><strong>Holy basil</strong><p>May add to blood-sugar lowering.</p><span class="scx-chip warn">Use caution</span></div>
+                          <img
+                            src="https://commons.wikimedia.org/wiki/Special:FilePath/Holy_Basil_edit2.jpg?width=200"
+                            alt=""
+                            width="200"
+                            height="200"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <div>
+                            <strong>Holy basil</strong>
+                            <p>May add to blood-sugar lowering.</p>
+                            <span class="scx-chip warn">Use caution</span>
+                          </div>
                         </li>
                         <li class="scx-herb">
-                          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tamarind_fruits_%28Tamarindus_indica_%27Si_Thong%27%29.jpg?width=200" alt="" width="200" height="200" loading="lazy" decoding="async" />
-                          <div><strong>Tamarind</strong><p>Research is limited. Ask your doctor.</p><span class="scx-chip info">Limited research</span></div>
+                          <img
+                            src="https://commons.wikimedia.org/wiki/Special:FilePath/Tamarind_fruits_%28Tamarindus_indica_%27Si_Thong%27%29.jpg?width=200"
+                            alt=""
+                            width="200"
+                            height="200"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <div>
+                            <strong>Tamarind</strong>
+                            <p>Research is limited. Ask your doctor.</p>
+                            <span class="scx-chip info">Limited research</span>
+                          </div>
                         </li>
                       </ul>
                     </div>
 
                     <!-- screen 4 · herb detail -->
                     <div class="scx-screen scx-s4">
-                      <div class="scx-hero"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Neem_%28Azadirachta_indica%29_in_Hyderabad_W_IMG_6976.jpg?width=600" alt="" width="600" height="400" loading="lazy" decoding="async" /></div>
+                      <div class="scx-hero">
+                        <img
+                          src="https://commons.wikimedia.org/wiki/Special:FilePath/Neem_%28Azadirachta_indica%29_in_Hyderabad_W_IMG_6976.jpg?width=600"
+                          alt=""
+                          width="600"
+                          height="400"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
                       <div class="scx-detail">
-                        <div class="scx-dhead"><strong>Neem</strong><span class="scx-chip warn">Use caution</span></div>
-                        <div><h5>What research suggests</h5><p>Neem extracts have been reported to lower blood sugar. Alongside diabetes medicine, the effects may add up.</p></div>
-                        <div><h5>What to do</h5><p>Talk to your doctor or pharmacist before combining the two.</p></div>
-                        <span class="scx-btnlike">View referenced research ↗</span>
+                        <div class="scx-dhead">
+                          <strong>Neem</strong
+                          ><span class="scx-chip warn">Use caution</span>
+                        </div>
+                        <div>
+                          <h5>What research suggests</h5>
+                          <p>
+                            Neem extracts have been reported to lower blood
+                            sugar. Alongside diabetes medicine, the effects may
+                            add up.
+                          </p>
+                        </div>
+                        <div>
+                          <h5>What to do</h5>
+                          <p>
+                            Talk to your doctor or pharmacist before combining
+                            the two.
+                          </p>
+                        </div>
+                        <span class="scx-btnlike"
+                          >View referenced research ↗</span
+                        >
                       </div>
                     </div>
-
                   </div>
                 </div>
-                <p class="scx-note">Illustrative example. Research information only, not a substitute for professional medical advice.</p>
+                <p class="scx-note">
+                  Illustrative example. Research information only, not a
+                  substitute for professional medical advice.
+                </p>
               </div>
             </div>
           </div>
@@ -1030,7 +1180,11 @@
         </div>
 
         <div class="pp-inner">
-          <aside class="pp-doc" id="ppDoc" aria-label="Sample knowledge passport">
+          <aside
+            class="pp-doc"
+            id="ppDoc"
+            aria-label="Sample knowledge passport"
+          >
             <div class="pp-doc-top">
               <span>Knowledge passport</span>
               <span>Sample record</span>
@@ -1039,9 +1193,30 @@
             <div class="pp-doc-main">
               <div class="pp-qr" aria-hidden="true">
                 <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
-                  <rect x="4" y="4" width="20" height="20" stroke="#26332D" stroke-width="2" />
-                  <rect x="48" y="4" width="20" height="20" stroke="#26332D" stroke-width="2" />
-                  <rect x="4" y="48" width="20" height="20" stroke="#26332D" stroke-width="2" />
+                  <rect
+                    x="4"
+                    y="4"
+                    width="20"
+                    height="20"
+                    stroke="#26332D"
+                    stroke-width="2"
+                  />
+                  <rect
+                    x="48"
+                    y="4"
+                    width="20"
+                    height="20"
+                    stroke="#26332D"
+                    stroke-width="2"
+                  />
+                  <rect
+                    x="4"
+                    y="48"
+                    width="20"
+                    height="20"
+                    stroke="#26332D"
+                    stroke-width="2"
+                  />
                   <rect x="10" y="10" width="8" height="8" fill="#26332D" />
                   <rect x="54" y="10" width="8" height="8" fill="#26332D" />
                   <rect x="10" y="54" width="8" height="8" fill="#26332D" />
@@ -1063,16 +1238,23 @@
               <span class="pp-stage-count"><b id="ppCount">01</b> / 08</span>
               <span class="pp-stage-name" id="ppName">Plant</span>
             </div>
-            <div class="pp-ticks" aria-hidden="true"><span class="pp-tick is-on"></span><span class="pp-tick"></span><span class="pp-tick"></span><span class="pp-tick"></span><span class="pp-tick"></span><span class="pp-tick"></span><span class="pp-tick"></span><span class="pp-tick"></span></div>
+            <div class="pp-ticks" aria-hidden="true">
+              <span class="pp-tick is-on"></span><span class="pp-tick"></span
+              ><span class="pp-tick"></span><span class="pp-tick"></span
+              ><span class="pp-tick"></span><span class="pp-tick"></span
+              ><span class="pp-tick"></span><span class="pp-tick"></span>
+            </div>
 
             <p class="pp-doc-note">
-              Scan to follow the journey from plant and knowledge to
-              responsibly sourced product.
+              Scan to follow the journey from plant and knowledge to responsibly
+              sourced product.
             </p>
           </aside>
 
           <div class="pp-track">
-            <div class="pp-line" aria-hidden="true"><span id="ppLineFill"></span></div>
+            <div class="pp-line" aria-hidden="true">
+              <span id="ppLineFill"></span>
+            </div>
             <ol class="pp-steps" id="ppSteps">
               <li class="pp-step is-active" data-label="Plant">
                 <span class="pp-num" aria-hidden="true">01</span>
@@ -1103,7 +1285,10 @@
                 <span class="pp-node" aria-hidden="true"></span>
                 <div class="pp-body">
                   <h3>Community</h3>
-                  <p>Knowledge is documented with appropriate community permission.</p>
+                  <p>
+                    Knowledge is documented with appropriate community
+                    permission.
+                  </p>
                 </div>
               </li>
               <li class="pp-step" data-label="Plant part">
@@ -1119,7 +1304,9 @@
                 <span class="pp-node" aria-hidden="true"></span>
                 <div class="pp-body">
                   <h3>Harvest</h3>
-                  <p>Season and responsible harvesting information are recorded.</p>
+                  <p>
+                    Season and responsible harvesting information are recorded.
+                  </p>
                 </div>
               </li>
               <li class="pp-step" data-label="Processing">
@@ -1135,7 +1322,9 @@
                 <span class="pp-node" aria-hidden="true"></span>
                 <div class="pp-body">
                   <h3>Product</h3>
-                  <p>The finished product keeps its origin and story attached.</p>
+                  <p>
+                    The finished product keeps its origin and story attached.
+                  </p>
                 </div>
               </li>
             </ol>
@@ -1144,20 +1333,34 @@
       </section>
 
       <!-- ============ COMMUNITY — "Knowledge lives beyond books" ============ -->
-      <section class="community" id="community" aria-labelledby="community-title">
+      <section
+        class="community"
+        id="community"
+        aria-labelledby="community-title"
+      >
         <div class="community-inner">
           <div class="community-copy">
-            <p class="eyebrow community-eyebrow">People · Knowledge · Heritage</p>
+            <p class="eyebrow community-eyebrow">
+              People · Knowledge · Heritage
+            </p>
             <h2 id="community-title" class="community-title">
-              <span class="community-line"><span class="community-line-in">Knowledge</span></span>
-              <span class="community-line"><span class="community-line-in">lives <em>beyond</em></span></span>
-              <span class="community-line"><span class="community-line-in">books.</span></span>
+              <span class="community-line"
+                ><span class="community-line-in">Knowledge</span></span
+              >
+              <span class="community-line"
+                ><span class="community-line-in"
+                  >lives <em>beyond</em></span
+                ></span
+              >
+              <span class="community-line"
+                ><span class="community-line-in">books.</span></span
+              >
             </h2>
             <p class="community-text">
-              Generations of botanical knowledge exist within communities, passed
-              down through observation, experience and practice. Tribal Doctor
-              aims to document, preserve and connect this knowledge with the
-              wider world.
+              Generations of botanical knowledge exist within communities,
+              passed down through observation, experience and practice. Tribal
+              Doctor aims to document, preserve and connect this knowledge with
+              the wider world.
             </p>
             <a href="communities.html" class="community-link">
               <span class="community-link-label">Discover the communities</span>
@@ -1169,18 +1372,38 @@
                credited and shared with the permission of the people shown, then fill in the credit. -->
           <div class="community-collage">
             <figure class="cc-item cc-a" data-cc>
-              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNSYTn4cgCdp_S2VXK_99QPepezVVQ5RylvynAr-p91w&s=10" alt="Community gathering forest herbs" width="1200" height="1500" loading="lazy" decoding="async" />
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtJxRD5t9V1wdRBh-biW3s2KMlgrk0bBjWywhcaHb3rA&s=10"
+                alt="Community gathering forest herbs"
+                width="1200"
+                height="1500"
+                loading="lazy"
+                decoding="async"
+              />
               <span class="cc-num" aria-hidden="true">01</span>
             </figure>
             <figure class="cc-item cc-b" data-cc>
-              <img src="https://images.openai.com/static-rsc-4/qVR57WlxQttSCUuxQhkwbFmDT8aM9VjwdW5RYpF7D01yAdW9jTIsi2JpnPwnaqEEhL8V_a0idnSNUbLdF6Q56l9hwEH5FrnhFNgZ9eFr_tjQiYHnfVgbdxGSWl3dM_UQhvFL4xkTvT292dMXw7AW1a3ekNzkKDGfBwBw0pwbwTrB7l1tZ9V_9I6lRUG-8aRU?purpose=fullsize" alt="Traditional craft and preparation of herbs" width="900" height="1200" loading="lazy" decoding="async" />
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvyvXwbQpSSBoKlvV5PcDJIrbLw6ImOCji0Xas1KBJ8IT2Kkz3cebB4yU&s=10"
+                alt="Traditional craft and preparation of herbs"
+                width="900"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
               <span class="cc-num" aria-hidden="true">02</span>
             </figure>
             <figure class="cc-item cc-c" data-cc>
-              <img src="https://images.openai.com/static-rsc-4/xf02KT5A3SlLsc0GbcoOu8LFKSqk2CToc8cCwZLebMWM-TRA0V5Ut6IInIfKbA84IF30nS-jPmKAiTRlnBIBGfWbbDeFwypyOMtXOsWxY_LozvrHr9uzfH-GospdikR9b1DvFBi7uR4kU_dg9b-n1Ge0TdKf3EjXU5LL3zEf5FYKIKocWeluO2W-Hbbe6jwN?purpose=fullsize" alt="Hands holding forest produce" width="1200" height="900" loading="lazy" decoding="async" />
+              <img
+                src="https://images.openai.com/static-rsc-4/xf02KT5A3SlLsc0GbcoOu8LFKSqk2CToc8cCwZLebMWM-TRA0V5Ut6IInIfKbA84IF30nS-jPmKAiTRlnBIBGfWbbDeFwypyOMtXOsWxY_LozvrHr9uzfH-GospdikR9b1DvFBi7uR4kU_dg9b-n1Ge0TdKf3EjXU5LL3zEf5FYKIKocWeluO2W-Hbbe6jwN?purpose=fullsize"
+                alt="Hands holding forest produce"
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
               <span class="cc-num" aria-hidden="true">03</span>
             </figure>
-            <p class="community-credit">Photographs: credits to be added</p>
           </div>
         </div>
       </section>
@@ -1192,6 +1415,9 @@
             <img
               src="https://images.unsplash.com/photo-1516214104703-d870798883c5?q=80&w=1400&auto=format&fit=crop"
               alt="Forested hills of Jharkhand"
+              width="1400"
+              height="1750"
+              loading="lazy"
             />
           </div>
 
@@ -1311,48 +1537,105 @@
       <section class="final-cta fin" id="finalCta" aria-labelledby="fin-title">
         <div class="fin-inner">
           <div class="fin-meta fin-meta-top">
-            <p class="eyebrow fin-eyebrow">Tribal Doctor — A note on knowledge</p>
+            <p class="eyebrow fin-eyebrow">
+              Tribal Doctor — A note on knowledge
+            </p>
             <p class="fin-meta-r">Closing note</p>
             <span class="fin-rule" aria-hidden="true"></span>
           </div>
 
           <div class="fin-body">
             <h2 class="fin-title" id="fin-title">
-              <span class="fin-line fin-l1"><span class="fin-line-in">Nature holds <em>stories</em></span></span>
-              <span class="fin-line fin-l2"><span class="fin-line-in">we haven’t finished</span></span>
-              <span class="fin-line fin-l3"><span class="fin-line-in"><em class="fin-accent">discovering.</em></span></span>
+              <span class="fin-line fin-l1"
+                ><span class="fin-line-in"
+                  >Nature holds <em>stories</em></span
+                ></span
+              >
+              <span class="fin-line fin-l2"
+                ><span class="fin-line-in">we haven’t finished</span></span
+              >
+              <span class="fin-line fin-l3"
+                ><span class="fin-line-in"
+                  ><em class="fin-accent">discovering.</em></span
+                ></span
+              >
             </h2>
 
             <figure class="fin-plate" aria-hidden="true">
-              <svg class="fin-plant" viewBox="0 0 100 200" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <svg
+                class="fin-plant"
+                viewBox="0 0 100 200"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
                 <!-- stem -->
-                <path pathLength="1" d="M52 198C50 160 57 126 51 90C47 62 54 38 52 12" />
+                <path
+                  pathLength="1"
+                  d="M52 198C50 160 57 126 51 90C47 62 54 38 52 12"
+                />
                 <!-- leaves, alternating, smaller toward the tip -->
-                <g transform="translate(51 176) rotate(-32)"><path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" /><path pathLength="1" d="M3 0H34" /></g>
-                <g transform="translate(51 152) scale(-1 1) rotate(-34)"><path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" /><path pathLength="1" d="M3 0H34" /></g>
-                <g transform="translate(54 126) rotate(-36) scale(.9)"><path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" /><path pathLength="1" d="M3 0H34" /></g>
-                <g transform="translate(53 100) scale(-1 1) rotate(-38) scale(.82)"><path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" /><path pathLength="1" d="M3 0H34" /></g>
-                <g transform="translate(50 74) rotate(-40) scale(.7)"><path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" /><path pathLength="1" d="M3 0H34" /></g>
-                <g transform="translate(52 50) scale(-1 1) rotate(-42) scale(.55)"><path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" /><path pathLength="1" d="M3 0H34" /></g>
-                <g transform="translate(52 12) rotate(-90) scale(.45)"><path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" /></g>
+                <g transform="translate(51 176) rotate(-32)">
+                  <path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" />
+                  <path pathLength="1" d="M3 0H34" />
+                </g>
+                <g transform="translate(51 152) scale(-1 1) rotate(-34)">
+                  <path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" />
+                  <path pathLength="1" d="M3 0H34" />
+                </g>
+                <g transform="translate(54 126) rotate(-36) scale(.9)">
+                  <path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" />
+                  <path pathLength="1" d="M3 0H34" />
+                </g>
+                <g
+                  transform="translate(53 100) scale(-1 1) rotate(-38) scale(.82)"
+                >
+                  <path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" />
+                  <path pathLength="1" d="M3 0H34" />
+                </g>
+                <g transform="translate(50 74) rotate(-40) scale(.7)">
+                  <path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" />
+                  <path pathLength="1" d="M3 0H34" />
+                </g>
+                <g
+                  transform="translate(52 50) scale(-1 1) rotate(-42) scale(.55)"
+                >
+                  <path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" />
+                  <path pathLength="1" d="M3 0H34" />
+                </g>
+                <g transform="translate(52 12) rotate(-90) scale(.45)">
+                  <path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" />
+                </g>
                 <!-- fruit in its papery calyx -->
                 <path pathLength="1" d="M55 130C64 130 70 136 71 144" />
                 <circle pathLength="1" cx="71" cy="150" r="6" />
                 <path pathLength="1" d="M52 94C44 94 39 99 38 106" />
                 <circle pathLength="1" cx="38" cy="111" r="5" />
               </svg>
-              <figcaption class="fin-cap"><span>Fig. 1</span><i>Withania somnifera</i></figcaption>
+              <figcaption class="fin-cap">
+                <span>Fig. 1</span><i>Withania somnifera</i>
+              </figcaption>
             </figure>
 
             <div class="fin-copy">
-              <p>Traditional knowledge, botanical research and modern technology — bringing the stories of medicinal plants into a more connected future.</p>
-              <a href="knowledge.html" class="btn btn-primary fin-cta"><span>Explore the knowledge ↗</span></a>
+              <p>
+                Traditional knowledge, botanical research and modern technology
+                — bringing the stories of medicinal plants into a more connected
+                future.
+              </p>
+              <a href="knowledge.html" class="btn btn-primary fin-cta"
+                ><span>Explore the knowledge ↗</span></a
+              >
             </div>
           </div>
 
           <div class="fin-meta fin-meta-bottom">
             <span class="fin-rule" aria-hidden="true"></span>
-            <p class="fin-sign">Rooted in knowledge. Connected by technology.</p>
+            <p class="fin-sign">
+              Rooted in knowledge. Connected by technology.
+            </p>
             <p class="fin-meta-r">Jharkhand, India</p>
           </div>
         </div>
@@ -1374,7 +1657,7 @@
                 <path d="M14 24V14" stroke="currentColor" stroke-width="1.3" />
               </svg>
             </span>
-            <span class="logo-text">TRIBAL DOCTOR</span>
+            <span class="logo-text">Tribal Doctor</span>
           </a>
           <p>Rooted in knowledge. Connected by technology.</p>
         </div>
@@ -1405,9 +1688,12 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Tribal Doctor</span>
+        <span>Tribal Doctor</span>
         <span
           >Made with respect for knowledge, communities and biodiversity.</span
+        ><span
+          ><a href="privacy.html">Privacy</a> ·
+          <a href="terms.html">Terms</a></span
         >
       </div>
     </footer>

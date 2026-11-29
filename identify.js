@@ -219,34 +219,111 @@ function ambientMotion() {
   });
 }
 
-function dropZoneMotion() {
-  const button = $(".btn", drop);
-  const btnX = gsap.quickTo(button, "x", { duration: 0.5, ease: "power3" });
-  const btnY = gsap.quickTo(button, "y", { duration: 0.5, ease: "power3" });
+/* Drop zone: a coral dot rides the hairline ring and swings round to face the
+   pointer, swelling as the pointer nears the edge; the leaf and text lean a few
+   pixels toward it. While a file is dragged over, the dot stays on the pointer's
+   side. Pure rAF + CSS variables, so it needs no GSAP and never touches the
+   transforms GSAP uses on #drop. */
+function setupDropZone() {
+  const title = $("h2", drop);
+  const titleText = title.textContent;
+  const dot = $(".lens", drop);
 
-  drop.addEventListener("pointermove", (event) => {
+  /* wording while a file is held over the zone */
+  ["dragenter", "dragover"].forEach((type) =>
+    drop.addEventListener(type, () => {
+      title.textContent = "Release to identify";
+    })
+  );
+  ["dragleave", "drop"].forEach((type) =>
+    drop.addEventListener(type, () => {
+      title.textContent = titleText;
+    })
+  );
+
+  if (REDUCE || !dot || !window.matchMedia("(hover: hover)").matches) return;
+
+  const REST = -Math.PI / 2; // top of the ring
+  const TAU = Math.PI * 2;
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const wrap = (a) => ((((a + Math.PI) % TAU) + TAU) % TAU) - Math.PI; // -PI..PI
+
+  const cur = { ang: REST, prox: 0, px: 0, py: 0 };
+  const tgt = { ang: REST, prox: 0, px: 0, py: 0 };
+  let running = false;
+  let dragging = false;
+
+  function aim(clientX, clientY) {
     const box = drop.getBoundingClientRect();
-    const px = (event.clientX - box.left) / box.width - 0.5;
-    const py = (event.clientY - box.top) / box.height - 0.5;
+    const dx = clientX - (box.left + box.width / 2);
+    const dy = clientY - (box.top + box.height / 2);
+    const r = box.width / 2;
 
-    gsap.to(drop, {
-      rotationY: px * 7,
-      rotationX: -py * 7,
-      transformPerspective: 900,
-      duration: 0.6,
-      ease: "power2.out",
+    tgt.ang = Math.atan2(dy, dx);
+    tgt.prox = dragging ? 1 : clamp(Math.hypot(dx, dy) / r, 0, 1);
+    tgt.px = clamp(dx / r, -1, 1);
+    tgt.py = clamp(dy / r, -1, 1);
+    kick();
+  }
+
+  function release() {
+    Object.assign(tgt, { ang: REST, prox: 0, px: 0, py: 0 });
+    kick();
+  }
+
+  function paint() {
+    const r = drop.clientWidth / 2;
+    const s = drop.style;
+    s.setProperty("--px", cur.px.toFixed(3));
+    s.setProperty("--py", cur.py.toFixed(3));
+    s.setProperty("--prox", cur.prox.toFixed(3));
+    /* the dot's CSS home is top-centre, so move it relative to that */
+    dot.style.transform = `translate(${(r * Math.cos(cur.ang)).toFixed(1)}px, ${(r + r * Math.sin(cur.ang)).toFixed(1)}px)`;
+  }
+
+  function tick() {
+    const dAng = wrap(tgt.ang - cur.ang);
+    let moving = Math.abs(dAng) > 0.002;
+    cur.ang = moving ? wrap(cur.ang + dAng * 0.16) : tgt.ang;
+
+    ["prox", "px", "py"].forEach((key) => {
+      const d = tgt[key] - cur[key];
+      if (Math.abs(d) > 0.002) {
+        cur[key] += d * 0.14;
+        moving = true;
+      } else {
+        cur[key] = tgt[key];
+      }
     });
 
-    const b = button.getBoundingClientRect();
-    btnX((event.clientX - (b.left + b.width / 2)) * 0.3);
-    btnY((event.clientY - (b.top + b.height / 2)) * 0.3);
-  });
+    paint();
+    running = moving;
+    if (moving) requestAnimationFrame(tick);
+  }
 
-  drop.addEventListener("pointerleave", () => {
-    gsap.to(drop, { rotationX: 0, rotationY: 0, duration: 0.8, ease: "elastic.out(1, 0.6)" });
-    btnX(0);
-    btnY(0);
-  });
+  function kick() {
+    if (running) return;
+    running = true;
+    requestAnimationFrame(tick);
+  }
+
+  drop.addEventListener("pointermove", (event) => aim(event.clientX, event.clientY));
+  drop.addEventListener("pointerenter", (event) => aim(event.clientX, event.clientY));
+  drop.addEventListener("pointerleave", release);
+
+  /* a dragged file fires dragover (with coordinates) instead of pointermove */
+  ["dragenter", "dragover"].forEach((type) =>
+    drop.addEventListener(type, (event) => {
+      dragging = true;
+      aim(event.clientX, event.clientY);
+    })
+  );
+  ["dragleave", "drop"].forEach((type) =>
+    drop.addEventListener(type, () => {
+      dragging = false;
+      release();
+    })
+  );
 }
 
 /* magnetic buttons — the same hover language as the landing page's
@@ -275,10 +352,11 @@ if (HAS_GSAP && !REDUCE) {
   introSequence();
   ambientMotion();
   magneticButtons();
-  if (window.matchMedia("(hover: hover)").matches) dropZoneMotion();
 } else {
   document.documentElement.classList.remove("js");
 }
+
+setupDropZone();
 
 /* ==========================================================================
    2. Small UI helpers
@@ -595,8 +673,8 @@ function cardHtml(match, index) {
   const offset = RING_LENGTH * (1 - clamped / 100);
 
   const notes = match.wikipedia || null;
-  const hasNotes = !!(notes && (notes.english || notes.hindi));
-  const lang = notes && notes.english ? "english" : "hindi";
+  const hasNotes = !!(notes && notes.english);
+  const lang = "english";
   const query = wikiQueryFor(match);
   const exploreUrl = exploreUrlFor(match, lang);
   /* Knowledge Passport: only offered when a passport exists for this plant */
@@ -608,11 +686,6 @@ function cardHtml(match, index) {
     <div class="top">
       <div class="ident">
         <h3 class="nm">${esc(name)}</h3>
-        ${
-          match.hindi_name
-            ? `<div class="hi" lang="hi">${esc(match.hindi_name)}</div>`
-            : `<div class="hi none">Hindi name unavailable</div>`
-        }
         ${
           scientific
             ? `<div class="sci">${esc(scientific)}</div>`
@@ -631,11 +704,7 @@ function cardHtml(match, index) {
     </div>
     ${
       hasNotes
-        ? `<div class="tgs">
-            <button type="button" class="tg ${lang === "english" ? "on" : ""}" data-l="english" ${notes.english ? "" : "disabled"}>English</button>
-            <button type="button" class="tg ${lang === "hindi" ? "on" : ""}" data-l="hindi" lang="hi" ${notes.hindi ? "" : "disabled"}>हिन्दी</button>
-          </div>
-          <div class="wk">${wikiHtml(notes[lang], lang, query)}</div>`
+        ? `<div class="wk">${wikiHtml(notes[lang], lang, query)}</div>`
         : ""
     }
     <div class="card-actions">

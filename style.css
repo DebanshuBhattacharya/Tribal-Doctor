@@ -16,19 +16,19 @@
 
 /* ============ VARIABLES ============ */
 :root {
-  --forest: #183F32;
-  --deep-forest: #0F2A21;
-  --moss: #3A6B58;
-  --sage: #D9CDB8;
-  --earth: #E98570;
-  --clay: #E98570;
-  --clay-light: #E98570;
-  --sand: #D9CDB8;
-  --cream: #EBE2D0;
-  --paper: #F3EBDD;
-  --charcoal: #26332D;
-  --muted: #55625A;
-  --border: #D9CDB8;
+  --forest: #183f32;
+  --deep-forest: #0f2a21;
+  --moss: #3a6b58;
+  --sage: #d9cdb8;
+  --earth: #e98570;
+  --clay: #e98570;
+  --clay-light: #e98570;
+  --sand: #d9cdb8;
+  --cream: #ebe2d0;
+  --paper: #f3ebdd;
+  --charcoal: #26332d;
+  --muted: #55625a;
+  --border: #d9cdb8;
 
   --font-sans: "Manrope", -apple-system, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
@@ -628,7 +628,8 @@ body.menu-open .hamburger span:last-child {
   font-weight: 600;
 }
 
-============ WHY ============ .why {
+/* ============ WHY ============ */
+.why {
   background: var(--paper);
 }
 .why-inner {
@@ -1402,20 +1403,20 @@ html:not(.js) .story-pin {
    ========================================================================== */
 
 :root {
-  --forest: #183F32;
-  --deep-forest: #0F2A21;
-  --moss: #3A6B58;
-  --sage: #D9CDB8;
-  --earth: #E98570;
-  --clay: #E98570;
-  --clay-light: #E98570;
-  --sand: #D9CDB8;
-  --cream: #EBE2D0;
-  --paper: #F3EBDD;
-  --charcoal: #26332D;
-  --muted: #55625A;
-  --border: #D9CDB8;
-  --ink-light: #F3EBDD;
+  --forest: #183f32;
+  --deep-forest: #0f2a21;
+  --moss: #3a6b58;
+  --sage: #d9cdb8;
+  --earth: #e98570;
+  --clay: #e98570;
+  --clay-light: #e98570;
+  --sand: #d9cdb8;
+  --cream: #ebe2d0;
+  --paper: #f3ebdd;
+  --charcoal: #26332d;
+  --muted: #55625a;
+  --border: #d9cdb8;
+  --ink-light: #f3ebdd;
   --r-lg: 28px;
 
   --leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='black' stroke-width='1.3'%3E%3Cpath d='M14 2C14 2 6 8 6 16a8 8 0 0 0 16 0C22 8 14 2 14 2Z'/%3E%3Cpath d='M14 24V13M14 18l3-3M14 15l-3-3'/%3E%3C/svg%3E");
@@ -1554,7 +1555,7 @@ html:not(.js) .eyebrow::after {
   color: var(--ink-light);
   background:
     radial-gradient(70% 90% at 82% 40%, #205544 0%, transparent 62%),
-    linear-gradient(180deg, #102B22, #0B1E18);
+    linear-gradient(180deg, #102b22, #0b1e18);
 }
 .hero-copy {
   position: relative;
@@ -1719,7 +1720,7 @@ html:not(.js) .eyebrow::after {
   letter-spacing: 0.01em;
   text-transform: none;
   font-weight: 500;
-  color: #EBE2D0;
+  color: #ebe2d0;
 }
 .trust-track span + span {
   border-left: 1px solid rgba(243, 235, 221, 0.14);
@@ -1833,7 +1834,7 @@ html:not(.js) .eyebrow::after {
   background: rgba(243, 235, 221, 0.14);
   border: 1px solid rgba(243, 235, 221, 0.22);
   backdrop-filter: blur(8px);
-  color: #FBF7EE;
+  color: #fbf7ee;
 }
 .product-info {
   margin-top: -8px;
@@ -1898,7 +1899,7 @@ html:not(.js) .eyebrow::after {
 }
 .identify-card {
   border-radius: 20px;
-  background: #FBF7EE;
+  background: #fbf7ee;
 }
 .status-dot {
   animation: ping 2.4s ease-out infinite;
@@ -2476,7 +2477,7 @@ body.menu-open .navbar-inner {
   width: var(--s);
   height: var(--s);
   border-radius: 50%;
-  background: #F3EBDD;
+  background: #f3ebdd;
   box-shadow: 0 0 10px 2px rgba(217, 205, 184, 0.55);
   opacity: 0;
   animation: rise var(--d) linear infinite;
@@ -2514,7 +2515,7 @@ body.menu-open .navbar-inner {
   border-radius: 999px 999px 28px 28px;
   -webkit-mask-image: none;
   mask-image: none;
-  background: linear-gradient(160deg, #245F4B, #112C23);
+  background: linear-gradient(160deg, #245f4b, #112c23);
   box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
 }
 .hero-visual-main::after {
@@ -2555,7 +2556,7 @@ body.menu-open .navbar-inner {
   width: 34%;
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 6px solid #112C23;
+  border: 6px solid #112c23;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
 }
 .hero-visual-tag {
@@ -2619,7 +2620,7 @@ body.menu-open .navbar-inner {
 .sustainability,
 .final-cta,
 .footer {
-  --wv: #F3EBDD;
+  --wv: #f3ebdd;
 }
 .why {
   --wv: #091914;
@@ -2628,7 +2629,7 @@ body.menu-open .navbar-inner {
 .community,
 .sustainability,
 .footer {
-  --wv: #EBE2D0;
+  --wv: #ebe2d0;
 }
 .why::before,
 .story::before,
@@ -2672,6 +2673,10 @@ body.menu-open .navbar-inner {
   min-height: 0 !important;
   display: block !important;
   overflow: clip !important;
+  /* sections share "align-content: center"; browsers now apply that to block
+     containers, which centred the sticky stage and left a gap above it */
+  align-content: start !important;
+  align-items: start !important;
 }
 .dwell {
   position: sticky;
@@ -2702,7 +2707,7 @@ body.menu-open .navbar-inner {
 
 /* ============ PRODUCTS — warm white cards, forest fill on hover ============ */
 .product-card {
-  background: #FBF7EE;
+  background: #fbf7ee;
   color: var(--charcoal);
   border: 1px solid rgba(20, 52, 41, 0.08);
   box-shadow: 0 10px 30px rgba(20, 52, 41, 0.06);
@@ -2869,7 +2874,7 @@ body.menu-open .navbar-inner {
   inset: -6% 0;
   z-index: 0;
   border-radius: 0;
-  background: #112C23;
+  background: #112c23;
   box-shadow: none;
 }
 .hero-visual-main::after {
@@ -2940,7 +2945,7 @@ body.menu-open .navbar-inner {
   z-index: auto;
 }
 .hero-visual-main {
-  background: #112C23 url("images/hero-leaves.svg") right center / cover
+  background: #112c23 url("images/hero-leaves.svg") right center / cover
     no-repeat;
 }
 .hero-visual-secondary {
@@ -2988,7 +2993,7 @@ body.menu-open .navbar-inner {
   margin: 0;
   border-radius: 18px;
   overflow: hidden;
-  background: linear-gradient(160deg, #205544, #0F261E);
+  background: linear-gradient(160deg, #205544, #0f261e);
   border: 1px solid rgba(243, 235, 221, 0.22);
   box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
   opacity: 0;
@@ -3352,7 +3357,7 @@ body.menu-open .navbar-inner {
     ),
     url("https://images.openai.com/static-rsc-4/OO_Uc6eveKPgmc-o5A3m6lx0-QP41-j1ffY9YtXiDiEHFY6BWQbR3FZk_Y8L8oe0h9kFgoXJhuIQIZbIomfoaWMhy2cmf4BsgdvDi7NgzsM5KWqjbFQGBRNPveROicVst5iJ8trxX_gVL5HvpLJ6ZplV-knh75Cza7ud1WzhyfJKdmcCz88CbUkFHJCOlGhq?purpose=fullsize")
       center / cover no-repeat,
-    #0B1E18;
+    #0b1e18;
 }
 
 /* ============ OUR PURPOSE — taller section + taller image ============ */
@@ -3388,9 +3393,9 @@ body.menu-open .navbar-inner {
    STORY — horizontal editorial canvas (stacked by default; .is-pinned set by JS)
    ========================================================================== */
 .story {
-  --st-cream: #F3EBDD;
-  --st-sage: #D9CDB8;
-  --st-earth: #E98570;
+  --st-cream: #f3ebdd;
+  --st-sage: #d9cdb8;
+  --st-earth: #e98570;
   color: var(--st-cream);
   /* space reserved above/below the horizontal canvas: clears the fixed navbar capsule and the progress bar */
   --st-top: calc(var(--nav-h) + 3vh);
@@ -3424,7 +3429,7 @@ body.menu-open .navbar-inner {
 .story-mask {
   overflow: hidden;
   border-radius: 10px;
-  background: #14352A;
+  background: #14352a;
   aspect-ratio: 4 / 5;
   border-radius: 0;
 }
@@ -3926,7 +3931,7 @@ body.menu-open .navbar-inner {
   position: relative;
   padding: 10px;
   border-radius: 30px;
-  background: #FBF7EE;
+  background: #fbf7ee;
   box-shadow:
     0 1px 2px rgba(20, 52, 41, 0.04),
     0 22px 44px -26px rgba(20, 52, 41, 0.22);
@@ -3971,7 +3976,7 @@ body.menu-open .navbar-inner {
   overflow: hidden;
   aspect-ratio: var(--ar);
   border-radius: 22px;
-  background: #D9CDB8;
+  background: #d9cdb8;
 }
 .mp-media::after {
   content: "";
@@ -4193,7 +4198,7 @@ section.identify {
   aspect-ratio: 4 / 5;
   max-height: min(74vh, 740px);
   border-radius: var(--r-lg);
-  background: #D9CDB8;
+  background: #d9cdb8;
   box-shadow: 0 30px 60px -30px rgba(20, 52, 41, 0.4);
 }
 .idv-photo {
@@ -4339,7 +4344,7 @@ section.identify {
   margin-left: clamp(0px, 2.4vw, 40px);
   padding: clamp(20px, 2.2vw, 28px);
   border-radius: 24px;
-  background: #FBF7EE;
+  background: #fbf7ee;
   border: 1px solid rgba(20, 52, 41, 0.08);
   box-shadow:
     0 1px 2px rgba(20, 52, 41, 0.04),
@@ -4392,7 +4397,7 @@ section.identify {
   object-position: 50% 38%;
   border-radius: 16px;
   border: 1px solid var(--border);
-  background: #D9CDB8;
+  background: #d9cdb8;
 }
 .idv-names h3 {
   font-family: var(--font-serif);
@@ -4634,7 +4639,7 @@ section.identify {
   aspect-ratio: 4 / 4.5;
   max-height: 48vh;
   border-radius: var(--r-lg);
-  background: #D9CDB8;
+  background: #d9cdb8;
   box-shadow: 0 25px 50px -28px rgba(20, 52, 41, 0.35);
 }
 
@@ -4661,7 +4666,7 @@ section.identify {
   padding: clamp(20px, 2vw, 28px);
 
   border-radius: 24px;
-  background: #FBF7EE;
+  background: #fbf7ee;
   border: 1px solid rgba(20, 52, 41, 0.08);
 
   box-shadow:
@@ -4803,7 +4808,7 @@ section.identify {
   order: 2;
   position: sticky;
   top: max(96px, calc(50vh - 220px));
-  background: linear-gradient(160deg, #143429 0%, #0C201A 100%);
+  background: linear-gradient(160deg, #143429 0%, #0c201a 100%);
   color: var(--paper);
   border-radius: var(--r-lg);
   padding: clamp(24px, 2.6vw, 38px);
@@ -4892,7 +4897,7 @@ section.identify {
 .pp-stage-name {
   font-family: var(--font-serif);
   font-size: 1.35em;
-  color: #D9CDB8;
+  color: #d9cdb8;
 }
 .pp-ticks {
   display: grid;
@@ -5058,7 +5063,7 @@ section.identify {
   position: relative;
   min-height: 0;
   display: block;
-  background: #EBE2D0;
+  background: #ebe2d0;
   --wv: var(
     --paper
   ); /* wave is drawn in the passport's colour, so the two sections merge in one curve */
@@ -5291,7 +5296,7 @@ section.identify {
 
 /* the wave at the top of the sustainability section is drawn in the community section's colour */
 .sustainability {
-  --wv: #EBE2D0;
+  --wv: #ebe2d0;
 }
 
 /* ============ MEDICINE × HERB CHECK (.scx) ============
@@ -5342,10 +5347,7 @@ section.identify {
   align-content: center;
   column-gap: clamp(24px, 4vw, 72px);
 
-  padding:
-    max(80px, calc(var(--nav-h-scrolled, 70px) + 20px))
-    0
-    32px;
+  padding: max(80px, calc(var(--nav-h-scrolled, 70px) + 20px)) 0 32px;
 }
 .scx-glow {
   position: absolute;
@@ -5560,7 +5562,7 @@ section.identify {
   padding: 0.55em;
   border-radius: 3.1em;
 
-  background: #0A1914;
+  background: #0a1914;
 
   box-shadow:
     0 0 0 1px rgba(243, 235, 221, 0.16),
@@ -5576,7 +5578,7 @@ section.identify {
   height: 1.25em;
   margin-left: -2.6em;
   border-radius: 1em;
-  background: #0A1914;
+  background: #0a1914;
 }
 .scx-screens {
   position: relative;
@@ -5809,7 +5811,7 @@ section.identify {
   height: 1.7em;
   border-radius: 50%;
   background: var(--moss);
-  color: #FBF7EE;
+  color: #fbf7ee;
   letter-spacing: 0;
 }
 .scx-med {
@@ -5833,7 +5835,7 @@ section.identify {
 .scx-facts div {
   padding: 0.8em 0.95em;
   border-radius: 0.8em;
-  background: #EBE2D0;
+  background: #ebe2d0;
 }
 .scx-facts dt {
   font-size: 0.66em;
@@ -5894,7 +5896,7 @@ section.identify {
   padding: 0.7em;
   border: 1px solid var(--border);
   border-radius: 1em;
-  background: #FBF7EE;
+  background: #fbf7ee;
 }
 .scx-herb img {
   width: 3.4em;
@@ -5928,12 +5930,12 @@ section.identify {
   text-transform: uppercase;
 }
 .scx-chip.warn {
-  background: #F6D6CC;
+  background: #f6d6cc;
   color: #194335;
 }
 .scx-chip.info {
-  background: #D9CDB8;
-  color: #213D34;
+  background: #d9cdb8;
+  color: #213d34;
 }
 
 /* screen 4 · herb detail */
@@ -6344,10 +6346,10 @@ section.identify {
    read (2.2:1), so text on cream uses --coral-ink (4.8:1) instead.
    ========================================================================== */
 :root {
-  --coral: #E98570;       /* accent on deep forest */
-  --coral-ink: #AD4631;   /* coral for text on cream / paper */
+  --coral: #e98570; /* accent on deep forest */
+  --coral-ink: #ad4631; /* coral for text on cream / paper */
   --coral-soft: rgba(233, 133, 112, 0.16);
-  --clay-light: #F4A08D;  /* was identical to --clay, so every hover was invisible */
+  --clay-light: #f4a08d; /* was identical to --clay, so every hover was invisible */
 }
 
 /* -- selection + focus ----------------------------------------------------- */
@@ -6543,4 +6545,139 @@ section.identify {
     height: 100%;
     margin-top: 0;
   }
+}
+
+/* ============ WHY — fit the pinned stage at any zoom level ============
+   The sticky stage is exactly one viewport tall, so the photo is sized from the
+   space left under the navbar instead of a fixed 92vh (which overflowed and got
+   clipped at 100% zoom). Image width follows from the aspect ratio. */
+@media (min-width: 1025px) {
+  .why .dwell {
+    padding: calc(var(--nav-h-scrolled) + 2vh) var(--gutter) 3vh;
+  }
+  .why .why-inner {
+    align-items: center;
+    min-height: 0;
+  }
+  .why .why-media {
+    aspect-ratio: 3 / 4.6;
+    height: calc(var(--vh) - var(--nav-h-scrolled) - 7vh);
+    max-height: 860px;
+    width: auto;
+    max-width: min(100%, 470px);
+    justify-self: start;
+  }
+  .why .why-copy {
+    min-width: 0;
+  }
+  .why-statement {
+    font-size: clamp(1.5rem, min(2.8vw, 5vh), 3.1rem);
+  }
+}
+/* the photo clip-reveal must never leave the image hidden if JS state is lost */
+.js .why-media {
+  clip-path: none;
+}
+
+/* ============ WHY — clean arch mask for the photo ============
+   Earlier rules set object-fit: contain, which letter-boxed the photo inside the
+   arch and left empty bands. The frame now crops with cover; the scale is
+   animated from JS, so no oversize height / negative margin hacks are needed. */
+.why .why-media {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate; /* keeps the rounded mask intact while the image transforms (Safari) */
+  border-radius: 999px 999px 24px 24px;
+  background: var(--sand, #ebe2d0);
+}
+.why .why-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  object-position: 50% 58%;
+  transform-origin: 50% 58%;
+  will-change: transform;
+}
+@media (max-width: 1024px) {
+  .why .why-media {
+    border-radius: var(--r-lg, 24px);
+  }
+  .why .why-media img {
+    transform: none !important;
+  }
+}
+
+/* wavy divider: an old combined selector recoloured it pale sage; restore the intended terracotta */
+.why .why-line path {
+  stroke: #e98570;
+}
+
+/* ============ PERFORMANCE ============
+   1) Wave dividers used to animate `mask-position`, which repaints the whole
+      wave every frame (about 10 of them, always running). They now slide with
+      the `translate` property, which the GPU animates without any repaint.
+      The layer is 1440px wider than its section (the mask repeats every
+      1440px, so the loop is seamless); the page already clips sideways
+      overflow via `body { overflow-x: hidden }`. */
+.hero::after,
+.why::before,
+.story::before,
+.identify::before,
+.passport::before,
+.community::before,
+.sustainability::before,
+.final-cta::before,
+.footer::after,
+.scx::before {
+  right: auto;
+  width: calc(100% + 1440px);
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  animation-name: waveSlide;
+  will-change: translate;
+}
+/* clip the extra wave width at each section (clip, unlike hidden, does not
+   create a scroll container, so sticky / pinned sections keep working) */
+.hero,
+.why,
+.story,
+.identify,
+.passport,
+.community,
+.sustainability,
+.final-cta,
+.footer,
+.scx {
+  overflow-x: clip;
+}
+@keyframes waveSlide {
+  from {
+    translate: -1440px 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+/* 2) Nothing should animate off-screen. script.js adds .is-offscreen to every
+      section that is not on screen, which pauses all of its looping animations
+      (waves, fireflies, scan lines, pings, leaf sway...). */
+.is-offscreen,
+.is-offscreen *,
+.is-offscreen::before,
+.is-offscreen::after,
+.is-offscreen *::before,
+.is-offscreen *::after {
+  animation-play-state: paused !important;
+}
+
+/* Hide scrollbar but keep scrolling functional */
+html {
+  scrollbar-width: none; /* Firefox */
+}
+
+html::-webkit-scrollbar {
+  display: none; /* Chrome, Edge, Safari */
 }

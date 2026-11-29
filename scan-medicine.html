@@ -4,12 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Scan Medicine — Tribal Doctor</title>
-    <meta name="description" content="Check your medicines against herbs using a curated, referenced interaction database. Educational only." />
+    <meta
+      name="description"
+      content="Check your medicines against herbs using a curated, referenced interaction database. Educational only."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="scan-medicine.css" />
+    <link rel="stylesheet" href="page-transition.css" />
+
+    <script>
+      document.documentElement.classList.add("js");
+      /* page transition: arriving by link click or Back/Forward, cover the page before first paint */
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (
+          !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          (sessionStorage.getItem("td-page-transition") ||
+            (nav && nav.type === "back_forward"))
+        )
+          document.documentElement.classList.add("pt-arriving");
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <a class="sm-skip" href="#main">Skip to content</a>
@@ -45,7 +66,11 @@
           <a href="knowledge.html" class="nav-link" data-nav-link
             ><span>Knowledge</span></a
           >
-          <a href="scan-medicine.html" class="nav-link" data-nav-link aria-current="page"
+          <a
+            href="scan-medicine.html"
+            class="nav-link"
+            data-nav-link
+            aria-current="page"
             ><span>Scan Medicine</span></a
           >
           <a href="communities.html" class="nav-link" data-nav-link
@@ -128,61 +153,136 @@
               <div class="sm-drop-idle" id="dropIdle">
                 <p>Photograph a medicine strip, box or prescription.</p>
                 <div class="sm-btns">
-                  <button type="button" class="btn btn-primary" id="cameraBtn"><span>Take a photo</span></button>
-                  <button type="button" class="btn btn-outline" id="galleryBtn"><span>Upload from gallery</span></button>
+                  <button type="button" class="btn btn-primary" id="cameraBtn">
+                    <span>Take a photo</span>
+                  </button>
+                  <button type="button" class="btn btn-outline" id="galleryBtn">
+                    <span>Upload from gallery</span>
+                  </button>
                 </div>
-                <small>JPG, PNG or WEBP, up to 10 MB. You can also drop an image here.</small>
+                <small
+                  >JPG, PNG or WEBP, up to 10 MB. You can also drop an image
+                  here.</small
+                >
               </div>
               <div class="sm-busy" id="busy" hidden>
                 <span class="sm-spinner" aria-hidden="true"></span>
                 <span>Reading the text on your photo…</span>
               </div>
             </div>
-            <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden />
-            <input type="file" id="galleryInput" accept="image/jpeg,image/png,image/webp" hidden />
-            <div class="sm-notice" id="photoNotice" role="status" aria-live="polite" hidden></div>
+            <input
+              type="file"
+              id="cameraInput"
+              accept="image/*"
+              capture="environment"
+              hidden
+            />
+            <input
+              type="file"
+              id="galleryInput"
+              accept="image/jpeg,image/png,image/webp"
+              hidden
+            />
+            <div
+              class="sm-notice"
+              id="photoNotice"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
           </div>
 
           <div class="sm-search">
             <label for="searchInput">Or search by brand or generic name</label>
             <div class="sm-combo">
-              <input id="searchInput" type="text" autocomplete="off" role="combobox"
-                aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list"
-                placeholder="For example: Glycomet or metformin" maxlength="60" />
+              <input
+                id="searchInput"
+                type="text"
+                autocomplete="off"
+                role="combobox"
+                aria-expanded="false"
+                aria-controls="suggestions"
+                aria-autocomplete="list"
+                placeholder="For example: Glycomet or metformin"
+                maxlength="60"
+              />
               <ul id="suggestions" role="listbox" hidden></ul>
             </div>
-            <div class="sm-notice" id="searchNotice" role="status" aria-live="polite" hidden></div>
+            <div
+              class="sm-notice"
+              id="searchNotice"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
           </div>
         </div>
       </section>
 
       <!-- STEP 2 -->
       <section class="sm-step" aria-labelledby="listTitle">
-        <h2 id="listTitle"><span class="sm-num">2</span>Confirm your medicines</h2>
-        <p class="sm-hint">Text read from a photo can be wrong. Check each name and strength, fix anything that is off, then confirm.</p>
+        <h2 id="listTitle">
+          <span class="sm-num">2</span>Confirm your medicines
+        </h2>
+        <p class="sm-hint">
+          Text read from a photo can be wrong. Check each name and strength, fix
+          anything that is off, then confirm.
+        </p>
         <ul class="sm-list" id="medList"></ul>
         <p class="sm-empty" id="emptyList">No medicines yet. Add one above.</p>
         <div class="sm-check-row">
-          <button type="button" class="btn btn-primary" id="checkBtn" disabled><span>Check herb interactions</span></button>
-          <span class="sm-check-note" id="checkNote">Confirm at least one medicine to continue.</span>
+          <button type="button" class="btn btn-primary" id="checkBtn" disabled>
+            <span>Check herb interactions</span>
+          </button>
+          <span class="sm-check-note" id="checkNote"
+            >Confirm at least one medicine to continue.</span
+          >
         </div>
-        <div class="sm-notice" id="checkNotice" role="status" aria-live="polite" hidden></div>
+        <div
+          class="sm-notice"
+          id="checkNotice"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
       </section>
 
       <!-- STEP 3 -->
-      <section class="sm-step sm-results" id="results" aria-labelledby="resultsTitle" hidden tabindex="-1">
-        <h2 id="resultsTitle"><span class="sm-num">3</span>Interaction results</h2>
-        <p class="sm-disclaimer" role="note"><strong>Educational only. Not medical advice. Consult your doctor or pharmacist.</strong></p>
+      <section
+        class="sm-step sm-results"
+        id="results"
+        aria-labelledby="resultsTitle"
+        hidden
+        tabindex="-1"
+      >
+        <h2 id="resultsTitle">
+          <span class="sm-num">3</span>Interaction results
+        </h2>
+        <p class="sm-disclaimer" role="note">
+          <strong
+            >Educational only. Not medical advice. Consult your doctor or
+            pharmacist.</strong
+          >
+        </p>
         <div id="resultsBody"></div>
         <p class="sm-dataset" id="datasetNote"></p>
         <div class="sm-btns sm-actions">
-          <button type="button" class="btn btn-primary" id="saveBtn"><span>Save summary</span></button>
-          <button type="button" class="btn btn-outline" id="shareBtn"><span>Share summary</span></button>
+          <button type="button" class="btn btn-primary" id="saveBtn">
+            <span>Save summary</span>
+          </button>
+          <button type="button" class="btn btn-outline" id="shareBtn">
+            <span>Share summary</span>
+          </button>
         </div>
-        <div class="sm-notice" id="actionNotice" role="status" aria-live="polite" hidden></div>
+        <div
+          class="sm-notice"
+          id="actionNotice"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
       </section>
     </main>
-
 
     <footer class="footer" data-component="footer">
       <div class="footer-top">
@@ -237,5 +337,6 @@
     </footer>
 
     <script src="scan-medicine.js"></script>
+    <script src="page-transition.js"></script>
   </body>
 </html>

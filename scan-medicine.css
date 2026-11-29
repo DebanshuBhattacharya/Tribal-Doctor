@@ -136,4 +136,11 @@
 @media (prefers-reduced-motion: reduce) {
   .sm-spinner, .btn.is-loading::after { animation-duration: 2.4s; }
   .sm-results:not([hidden]) .sm-group { animation: none; }
+}/* Hide scrollbar but keep scrolling functional */
+html {
+  scrollbar-width: none; /* Firefox */
+}
+
+html::-webkit-scrollbar {
+  display: none; /* Chrome, Edge, Safari */
 }
