@@ -6681,3 +6681,48 @@ html {
 html::-webkit-scrollbar {
   display: none; /* Chrome, Edge, Safari */
 }
+
+/* ==========================================================================
+   SMOOTHNESS + MOBILE MOTION
+   ========================================================================== */
+/* CSS smooth scrolling fights ScrollTrigger's pin measurements */
+html.js {
+  scroll-behavior: auto;
+}
+
+@media (max-width: 768px) {
+  /* frosted blur over moving content is costly on phones: use a solid tint */
+  .navbar-inner {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(12, 32, 26, 0.9);
+  }
+  /* keep the wave dividers, but still: ten oversized moving layers eat phone GPU memory */
+  .hero::after,
+  .why::before,
+  .story::before,
+  .identify::before,
+  .passport::before,
+  .community::before,
+  .sustainability::before,
+  .final-cta::before,
+  .footer::after,
+  .scx::before {
+    width: 100%;
+    animation: none;
+    will-change: auto;
+  }
+}
+
+/* medicine check on phones: the next step fades in instead of snapping */
+@media (max-width: 900px) {
+  .scx.is-live .scx-step.is-active {
+    animation: scxStepIn 0.45s var(--ease-out) both;
+  }
+}
+@keyframes scxStepIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

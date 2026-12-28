@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
@@ -32,7 +32,7 @@
       } catch (e) {}
     </script>
   </head>
-  <body>
+  <body class="sm-page">
     <a class="sm-skip" href="#main">Skip to content</a>
     <header class="navbar" id="navbar" data-component="navbar">
       <div class="navbar-inner">
@@ -129,159 +129,210 @@
 
     <main class="sm" id="main">
       <header class="sm-head">
-        <h1>Check your medicines against herbs.</h1>
-        <p class="sm-lead">
-          Add the medicines you take, confirm each one, and we will look for
-          known interactions in our curated database. Every result shows its
-          source.
-        </p>
+        <div class="sm-spread">
+          <div class="sm-story">
+            <h1>
+              <span class="sm-line"><span>Modern medicine.</span></span>
+              <span class="sm-line sm-line-em"
+                ><span><em>Ancient wisdom.</em></span></span
+              >
+              <span class="sm-line sm-line-last"
+                ><span>One important conversation.</span></span
+              >
+            </h1>
+            <div class="sm-intro" data-fade>
+              <p>
+                Explore the relationship between modern medicines and
+                traditional herbal knowledge. Understand potential interactions
+                before combining the two.
+              </p>
+              <a class="sm-cta" id="heroCta" href="#scanner"
+                >Explore medicine checker <span aria-hidden="true">→</span></a
+              >
+            </div>
+          </div>
+
+          <figure class="sm-plate">
+            <div class="sm-plate-frame">
+              <img
+                id="heroPhoto"
+                src="https://images.openai.com/static-rsc-4/-Labpi__l9xxOq43BzAO-WBB859vM-Ms6HhQNpNfw-YpzU_hhoPpA5WVFnDPuK1KNNN1_sryMveURj9ori9rqDO-hvBAD7cN2TB8F8wpXiymQRvh4nbdqzyL3T0zEOY3klTSKCiCfx5Z-JZGq8J3GBw9rKczeSRrzAThP629_W4qZyQ3h6rlJGoItnhALdr0?purpose=inline"
+                data-fallback="https://images.openai.com/static-rsc-4/OO_Uc6eveKPgmc-o5A3m6lx0-QP41-j1ffY9YtXiDiEHFY6BWQbR3FZk_Y8L8oe0h9kFgoXJhuIQIZbIomfoaWMhy2cmf4BsgdvDi7NgzsM5KWqjbFQGBRNPveROicVst5iJ8trxX_gVL5HvpLJ6ZplV-knh75Cza7ud1WzhyfJKdmcCz88CbUkFHJCOlGhq?purpose=fullsize"
+                alt="Medicinal herbs, apothecary bottles and medicine packaging in natural light"
+              />
+            </div>
+            <figcaption data-fade>
+              <span>Plate 01</span> <em>Notes from the apothecary table.</em>
+            </figcaption>
+          </figure>
+        </div>
+      </header>
+
+      <div class="sm-body">
         <p class="sm-privacy">
           Photos are read on our server with Tesseract. They are not saved and
           not sent to any other service. Your medicine list stays in this page
           unless you choose to save it.
         </p>
-      </header>
 
-      <!-- STEP 1 -->
-      <section class="sm-step" aria-labelledby="addTitle">
-        <h2 id="addTitle"><span class="sm-num">1</span>Add a medicine</h2>
+        <!-- STEP 1 -->
+        <section class="sm-step" id="scanner" aria-labelledby="addTitle">
+          <h2 id="addTitle"><span class="sm-num">1</span>Add a medicine</h2>
 
-        <div class="sm-add">
-          <div class="sm-photo">
-            <div class="sm-drop" id="dropZone">
-              <img id="preview" class="sm-preview" alt="" hidden />
-              <div class="sm-drop-idle" id="dropIdle">
-                <p>Photograph a medicine strip, box or prescription.</p>
-                <div class="sm-btns">
-                  <button type="button" class="btn btn-primary" id="cameraBtn">
-                    <span>Take a photo</span>
-                  </button>
-                  <button type="button" class="btn btn-outline" id="galleryBtn">
-                    <span>Upload from gallery</span>
-                  </button>
+          <div class="sm-add">
+            <div class="sm-photo">
+              <div class="sm-drop" id="dropZone">
+                <img id="preview" class="sm-preview" alt="" hidden />
+                <div class="sm-drop-idle" id="dropIdle">
+                  <p>Photograph a medicine strip, box or prescription.</p>
+                  <div class="sm-btns">
+                    <button
+                      type="button"
+                      class="btn btn-primary"
+                      id="cameraBtn"
+                    >
+                      <span>Take a photo</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-outline"
+                      id="galleryBtn"
+                    >
+                      <span>Upload from gallery</span>
+                    </button>
+                  </div>
+                  <small
+                    >JPG, PNG or WEBP, up to 10 MB. You can also drop an image
+                    here.</small
+                  >
                 </div>
-                <small
-                  >JPG, PNG or WEBP, up to 10 MB. You can also drop an image
-                  here.</small
-                >
+                <div class="sm-busy" id="busy" hidden>
+                  <span class="sm-spinner" aria-hidden="true"></span>
+                  <span>Reading the text on your photo…</span>
+                </div>
               </div>
-              <div class="sm-busy" id="busy" hidden>
-                <span class="sm-spinner" aria-hidden="true"></span>
-                <span>Reading the text on your photo…</span>
-              </div>
-            </div>
-            <input
-              type="file"
-              id="cameraInput"
-              accept="image/*"
-              capture="environment"
-              hidden
-            />
-            <input
-              type="file"
-              id="galleryInput"
-              accept="image/jpeg,image/png,image/webp"
-              hidden
-            />
-            <div
-              class="sm-notice"
-              id="photoNotice"
-              role="status"
-              aria-live="polite"
-              hidden
-            ></div>
-          </div>
-
-          <div class="sm-search">
-            <label for="searchInput">Or search by brand or generic name</label>
-            <div class="sm-combo">
               <input
-                id="searchInput"
-                type="text"
-                autocomplete="off"
-                role="combobox"
-                aria-expanded="false"
-                aria-controls="suggestions"
-                aria-autocomplete="list"
-                placeholder="For example: Glycomet or metformin"
-                maxlength="60"
+                type="file"
+                id="cameraInput"
+                accept="image/*"
+                capture="environment"
+                hidden
               />
-              <ul id="suggestions" role="listbox" hidden></ul>
+              <input
+                type="file"
+                id="galleryInput"
+                accept="image/jpeg,image/png,image/webp"
+                hidden
+              />
+              <div
+                class="sm-notice"
+                id="photoNotice"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
             </div>
-            <div
-              class="sm-notice"
-              id="searchNotice"
-              role="status"
-              aria-live="polite"
-              hidden
-            ></div>
+
+            <div class="sm-search">
+              <label for="searchInput"
+                >Or search by brand or generic name</label
+              >
+              <div class="sm-combo">
+                <input
+                  id="searchInput"
+                  type="text"
+                  autocomplete="off"
+                  role="combobox"
+                  aria-expanded="false"
+                  aria-controls="suggestions"
+                  aria-autocomplete="list"
+                  placeholder="For example: Glycomet or metformin"
+                  maxlength="60"
+                />
+                <ul id="suggestions" role="listbox" hidden></ul>
+              </div>
+              <div
+                class="sm-notice"
+                id="searchNotice"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- STEP 2 -->
-      <section class="sm-step" aria-labelledby="listTitle">
-        <h2 id="listTitle">
-          <span class="sm-num">2</span>Confirm your medicines
-        </h2>
-        <p class="sm-hint">
-          Text read from a photo can be wrong. Check each name and strength, fix
-          anything that is off, then confirm.
-        </p>
-        <ul class="sm-list" id="medList"></ul>
-        <p class="sm-empty" id="emptyList">No medicines yet. Add one above.</p>
-        <div class="sm-check-row">
-          <button type="button" class="btn btn-primary" id="checkBtn" disabled>
-            <span>Check herb interactions</span>
-          </button>
-          <span class="sm-check-note" id="checkNote"
-            >Confirm at least one medicine to continue.</span
-          >
-        </div>
-        <div
-          class="sm-notice"
-          id="checkNotice"
-          role="status"
-          aria-live="polite"
-          hidden
-        ></div>
-      </section>
+        <!-- STEP 2 -->
+        <section class="sm-step" aria-labelledby="listTitle">
+          <h2 id="listTitle">
+            <span class="sm-num">2</span>Confirm your medicines
+          </h2>
+          <p class="sm-hint">
+            Text read from a photo can be wrong. Check each name and strength,
+            fix anything that is off, then confirm.
+          </p>
+          <ul class="sm-list" id="medList"></ul>
+          <p class="sm-empty" id="emptyList">
+            No medicines yet. Add one above.
+          </p>
+          <div class="sm-check-row">
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="checkBtn"
+              disabled
+            >
+              <span>Check herb interactions</span>
+            </button>
+            <span class="sm-check-note" id="checkNote"
+              >Confirm at least one medicine to continue.</span
+            >
+          </div>
+          <div
+            class="sm-notice"
+            id="checkNotice"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
+        </section>
 
-      <!-- STEP 3 -->
-      <section
-        class="sm-step sm-results"
-        id="results"
-        aria-labelledby="resultsTitle"
-        hidden
-        tabindex="-1"
-      >
-        <h2 id="resultsTitle">
-          <span class="sm-num">3</span>Interaction results
-        </h2>
-        <p class="sm-disclaimer" role="note">
-          <strong
-            >Educational only. Not medical advice. Consult your doctor or
-            pharmacist.</strong
-          >
-        </p>
-        <div id="resultsBody"></div>
-        <p class="sm-dataset" id="datasetNote"></p>
-        <div class="sm-btns sm-actions">
-          <button type="button" class="btn btn-primary" id="saveBtn">
-            <span>Save summary</span>
-          </button>
-          <button type="button" class="btn btn-outline" id="shareBtn">
-            <span>Share summary</span>
-          </button>
-        </div>
-        <div
-          class="sm-notice"
-          id="actionNotice"
-          role="status"
-          aria-live="polite"
+        <!-- STEP 3 -->
+        <section
+          class="sm-step sm-results"
+          id="results"
+          aria-labelledby="resultsTitle"
           hidden
-        ></div>
-      </section>
+          tabindex="-1"
+        >
+          <h2 id="resultsTitle">
+            <span class="sm-num">3</span>Interaction results
+          </h2>
+          <p class="sm-disclaimer" role="note">
+            <strong
+              >Educational only. Not medical advice. Consult your doctor or
+              pharmacist.</strong
+            >
+          </p>
+          <div id="resultsBody"></div>
+          <p class="sm-dataset" id="datasetNote"></p>
+          <div class="sm-btns sm-actions">
+            <button type="button" class="btn btn-primary" id="saveBtn">
+              <span>Save summary</span>
+            </button>
+            <button type="button" class="btn btn-outline" id="shareBtn">
+              <span>Share summary</span>
+            </button>
+          </div>
+          <div
+            class="sm-notice"
+            id="actionNotice"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
+        </section>
+      </div>
     </main>
 
     <footer class="footer" data-component="footer">
@@ -336,7 +387,11 @@
       </div>
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
     <script src="scan-medicine.js"></script>
     <script src="page-transition.js"></script>
+    
   </body>
 </html>

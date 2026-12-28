@@ -19,34 +19,6 @@
     return n;
   };
 
-  /* ---------- Shared navbar behaviour (same classes as script.js) ---------- */
-  (function nav() {
-    const navbar = $("navbar"), btn = $("hamburger"), menu = $("mobileMenu");
-    let last = window.scrollY;
-    window.addEventListener("scroll", () => {
-      const y = window.scrollY;
-      if (!navbar) return;
-      if (y <= 40) navbar.classList.remove("scrolled", "nav-hidden");
-      else {
-        navbar.classList.add("scrolled");
-        if (y > last && y > 100) navbar.classList.add("nav-hidden");
-        else if (y < last) navbar.classList.remove("nav-hidden");
-      }
-      last = y;
-    }, { passive: true });
-    if (!btn || !menu) return;
-    const set = (open) => {
-      menu.classList.toggle("open", open);
-      document.body.classList.toggle("menu-open", open);
-      btn.setAttribute("aria-expanded", String(open));
-      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-      document.body.style.overflow = open ? "hidden" : "";
-    };
-    btn.addEventListener("click", () => set(!menu.classList.contains("open")));
-    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => set(false)));
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
-  })();
-
   /* ---------- State ---------- */
   let meds = []; // { uid, brand, generic, strength, form, confirmed, source }
   let uid = 0;
@@ -368,6 +340,31 @@
       notice("actionNotice", "Sharing is not available here. Use Save summary instead.");
     }
   });
+
+  /* ---------- Editorial hero ---------- */
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("heroCta").addEventListener("click", (e) => {
+    e.preventDefault();
+    $("scanner").scrollIntoView({ behavior: still ? "auto" : "smooth" });
+  });
+
+  // images/scan-hero.jpg first, then the site's existing photo, then plain sage
+  const photo = $("heroPhoto");
+  const usePhotoFallback = () => {
+    if (photo.dataset.fallback) { photo.src = photo.dataset.fallback; delete photo.dataset.fallback; }
+    else photo.hidden = true;
+  };
+  photo.addEventListener("error", usePhotoFallback);
+  if (photo.complete && !photo.naturalWidth) usePhotoFallback();
+
+  if (window.gsap && window.ScrollTrigger && !still) {
+    gsap.from(".sm-line > span", { yPercent: 115, duration: 1.1, stagger: 0.14, ease: "power4.out" });
+    gsap.fromTo(".sm-head [data-fade]", { opacity: 0 }, { opacity: 1, duration: 0.9, delay: 0.5, stagger: 0.12 });
+    gsap.fromTo(".sm-plate-frame", { clipPath: "inset(100% 0% 0% 0%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "power3.inOut", clearProps: "clipPath" });
+    gsap.fromTo(photo, { yPercent: -3 }, { yPercent: 3, ease: "none",
+      scrollTrigger: { trigger: ".sm-plate", start: "top bottom", end: "bottom top", scrub: true } });
+  }
 
   renderList();
 })();

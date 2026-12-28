@@ -20,7 +20,11 @@
   const canAnimate =
     !!(window.gsap && window.ScrollTrigger) && !prefersReducedMotion;
   if (!canAnimate) root.classList.remove("js");
-  if (canAnimate) gsap.registerPlugin(ScrollTrigger);
+  if (canAnimate) {
+    gsap.registerPlugin(ScrollTrigger);
+    // the mobile address bar showing/hiding must not recalculate every pin mid-scroll
+    ScrollTrigger.config({ ignoreMobileResize: true });
+  }
 
   /* ---------------- LOADER ----------------
      Fades out, and hands off to the hero reveal while it is still ~half faded,
@@ -78,6 +82,15 @@
 
       // Add scrolled state
       navbar.classList.add("scrolled");
+
+      // ignore tiny finger jitter, and never hide while the menu is open
+      if (
+        Math.abs(currentScrollY - lastScrollY) < 6 ||
+        document.body.classList.contains("menu-open")
+      ) {
+        ticking = false;
+        return;
+      }
 
       // Scrolling down
       if (currentScrollY > lastScrollY && currentScrollY > 100) {
@@ -256,7 +269,6 @@
             scrub: 0.6,
             anticipatePin: 1,
             invalidateOnRefresh: true,
-            refreshPriority: -1, // refresh after the pins above it on the page
             onUpdate: (self) => {
               const k = stepAt(self.progress);
               if (k !== last) {
@@ -383,7 +395,7 @@
 
       mm.add("(min-width: 901px)", () => build(".scx-pin", 3.2));
 
-      mm.add("(max-width: 900px)", () => build(".scx-stage", 2.8));
+      mm.add("(max-width: 900px)", () => build(".scx-stage", 2.4));
     } catch (err) {
       console.warn("Medicine check animation skipped:", err);
       root.classList.remove("is-live");
@@ -546,14 +558,13 @@
     const dot = $("#cursorDot");
     if (!dot) return;
 
+    // quickTo reuses one tween instead of creating a new one on every mouse move
+    const toX = gsap.quickTo(dot, "x", { duration: 0.35, ease: "power2.out" });
+    const toY = gsap.quickTo(dot, "y", { duration: 0.35, ease: "power2.out" });
     window.addEventListener("mousemove", (e) => {
-      gsap.to(dot, {
-        x: e.clientX,
-        y: e.clientY,
-        opacity: 1,
-        duration: 0.35,
-        ease: "power2.out",
-      });
+      dot.style.opacity = 1;
+      toX(e.clientX);
+      toY(e.clientY);
     });
 
     $$("a, button, [data-magnetic]").forEach((el) => {
@@ -634,8 +645,17 @@
     const max = el.scrollHeight - window.innerHeight;
     bar.style.transform = `scaleX(${max > 0 ? el.scrollTop / max : 0})`;
   };
-  window.addEventListener("scroll", updateBar, { passive: true });
-  window.addEventListener("resize", updateBar);
+  let barQueued = false;
+  const queueBar = () => {
+    if (barQueued) return;
+    barQueued = true;
+    requestAnimationFrame(() => {
+      barQueued = false;
+      updateBar();
+    });
+  };
+  window.addEventListener("scroll", queueBar, { passive: true });
+  window.addEventListener("resize", queueBar);
   updateBar();
 
   /* ---- eyebrow rules draw in ---- */
@@ -736,7 +756,7 @@
       img.src = src;
       img.alt = title;
       img.draggable = false;
-      img.loading = "lazy";
+      img.decoding = "async";
       img.addEventListener("error", () => el.classList.add("no-img"));
       const cap = document.createElement("figcaption");
       cap.textContent = title;
@@ -756,7 +776,7 @@
 
     const S = { w: 1, h: 1, mobile: false };
     const target = { p: 0, x: 0, y: 0 };
-    const cur = { p: -1, x: 0, y: 0 };
+    const cur = { p: 0, x: 0, y: 0 };
     let active = false,
       raf = 0;
 
@@ -769,7 +789,7 @@
         : clamp(S.w * 0.2, 180, 270);
       root.style.setProperty("--cw", cw + "px");
       root.style.setProperty("--persp", (S.mobile ? 900 : 1200) + "px");
-      cur.p = -1;
+      // redraw in place: resetting progress here made the cards rewind on mobile
       render();
     }
 
@@ -778,7 +798,7 @@
       // Supporting copy + buttons fade away sooner so they never sit under the photos.
       const sp = clamp(cur.p, 0, 1);
       if (head && !reduce) {
-        head.style.transform = `scale(${keys(sp, [0, 0.65, 1], [1, 1.9, 2.4]).toFixed(3)})`;
+        head.style.transform = `scale(${keys(sp, [0, 0.65, 1], S.mobile ? [1, 1.3, 1.45] : [1, 1.9, 2.4]).toFixed(3)})`;
         head.style.opacity = keys(sp, [0, 0.08, 0.6, 1], [1, 1, 0, 0]).toFixed(
           3,
         );
@@ -807,21 +827,27 @@
       }
     }
 
-    function tick() {
+    let last = 0;
+    function tick(now) {
       raf = 0;
+      // same easing speed on 60, 90 and 120 Hz screens
+      const frames = last ? Math.min((now - last) / 16.67, 4) : 1;
+      last = now;
+      const ease = (k) => 1 - Math.pow(1 - k, frames);
       const dp = target.p - cur.p,
         dx = target.x - cur.x,
         dy = target.y - cur.y;
       if (Math.abs(dp) > 1e-4 || Math.abs(dx) > 1e-3 || Math.abs(dy) > 1e-3) {
-        cur.p += dp * 0.12;
-        cur.x += dx * 0.06;
-        cur.y += dy * 0.06;
+        cur.p += dp * ease(0.12);
+        cur.x += dx * ease(0.06);
+        cur.y += dy * ease(0.06);
         render();
       }
       if (active) raf = requestAnimationFrame(tick);
     }
     function setActive(v) {
       active = v;
+      last = 0;
       if (v && !raf) raf = requestAnimationFrame(tick);
     }
 
@@ -832,7 +858,8 @@
       if (!raf && active) raf = requestAnimationFrame(tick);
     }
 
-    if (!reduce) {
+    // tilt follows a mouse only; on touch it made the cards jump while scrolling
+    if (!reduce && window.matchMedia("(pointer: fine)").matches) {
       window.addEventListener(
         "pointermove",
         (e) => {
@@ -1198,11 +1225,64 @@
         undoSus();
       };
     });
+    // Phones and tablets: no pinning, each piece eases in as it scrolls into view
+    const enter = (el, from, to, trigger = el) =>
+      gsap.fromTo(el, from, {
+        duration: 0.8,
+        ease: "power3.out",
+        ...to,
+        scrollTrigger: { trigger, start: "top 88%", once: true },
+      });
+    const fadeUp = (sel) =>
+      $$(sel).forEach((el) =>
+        enter(
+          el,
+          { autoAlpha: 0, y: 24 },
+          { autoAlpha: 1, y: 0, clearProps: "transform" },
+        ),
+      );
+    const wipeUp = (sel) =>
+      $$(sel).forEach((el) =>
+        enter(
+          el,
+          { clipPath: "inset(18% 0% 0% 0%)", autoAlpha: 0 },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            autoAlpha: 1,
+            duration: 1,
+            clearProps: "clipPath",
+          },
+        ),
+      );
+
     slowMM.add("(max-width: 1024px)", () => {
-      // small screens: plain flow, everything simply visible
-      gsap.set(".why-text", { opacity: 1, y: 0 });
-      gsap.set(".why-line path", { strokeDashoffset: 0 });
       gsap.set(".why-media", { clipPath: "none" });
+      fadeUp(
+        ".why-copy > .eyebrow, .why-statement, .why-text, .sus-copy > h2, .sus-lead, .sus-item",
+      );
+      // .why-media stays unclipped (it must never be left hidden), so animate its photo
+      $$(".why-media img").forEach((el) =>
+        enter(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }),
+      );
+      wipeUp(".sus-media");
+      $$(".why-line path").forEach((el) =>
+        enter(el, { strokeDashoffset: 200 }, { strokeDashoffset: 0 }),
+      );
+    });
+
+    // Phones: the story is stacked (not horizontal), so give it its own reveals
+    slowMM.add("(max-width: 768px)", () => {
+      const story = $("#story");
+      if (!story) return;
+      fadeUp(
+        "#story .eyebrow, #story .story-tag, #story .story-desc, #story .story-intro, #story .story-note, #story .story-cta",
+      );
+      wipeUp("#story .story-mask");
+      $$("h2, .story-title", story).forEach((h) => {
+        const words = $$(".story-word > span", h);
+        if (words.length)
+          enter(words, { yPercent: 115 }, { yPercent: 0, stagger: 0.05 }, h);
+      });
     });
 
     /* ================== COMMUNITY (editorial collage reveal, no pinning) ==================
@@ -1353,8 +1433,6 @@
             );
           },
         });
-
-        rise(".mp-cta", {}, once(".mp-cta", "top 90%"));
 
         // the botanical motif drifts slowly against the scroll
         gsap.to(".mp-deco", {
@@ -1553,6 +1631,10 @@
         gsap.set(sec.querySelectorAll("*"), { clearProps: "all" });
       }
     })();
+
+    // measure triggers in page order, so pinned sections above are accounted for
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
 
     window.addEventListener("load", () => {
       requestAnimationFrame(() => {

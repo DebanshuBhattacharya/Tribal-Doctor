@@ -122,7 +122,12 @@
     // back to the resting state: panel tucked against the left edge, hidden
     const resetVeil = () => {
       clearTimeout(revealTimer);
-      veil.classList.remove("is-active", "is-revealing", "is-instant", "is-back");
+      veil.classList.remove(
+        "is-active",
+        "is-revealing",
+        "is-instant",
+        "is-back",
+      );
       root.classList.remove("pt-entering");
     };
     settle = resetVeil;
