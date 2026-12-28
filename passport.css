@@ -120,3 +120,18 @@ html {
 html::-webkit-scrollbar {
   display: none; /* Chrome, Edge, Safari */
 }
+
+/* back button: outlined-circle style from the Identify page, filled cream so it reads over photos */
+:root{--back:66px;--back-top:100px}
+.exp .back-btn.back-btn--float{position:absolute;z-index:6;left:var(--gut);top:var(--back-top);right:auto;bottom:auto;margin:0;padding:0;width:var(--back);height:var(--back);display:grid;place-items:center;border-radius:50%;background:#ebe3d1;border:1px solid rgba(23,59,42,.28);color:var(--forest);box-shadow:none;transition:background .3s,color .3s}
+.exp .back-btn.back-btn--float svg{width:24px;height:24px}
+.exp .back-btn.back-btn--float:hover,.exp .back-btn.back-btn--float:focus-visible{background:var(--forest);color:var(--cream)}
+.kicker{left:calc(var(--gut) + var(--back) + 18px);top:calc(var(--back-top) + var(--back) / 2);margin:0;transform:translateY(-50%)}
+.static .kicker{top:calc(var(--back-top) + var(--back) / 2)}
+@media(max-width:800px){
+ :root{--back:44px;--back-top:72px}
+ .exp .back-btn.back-btn--float svg{width:20px;height:20px}
+ .pp{top:128px}
+ .stages{top:calc(128px + var(--ph) + 18px)}
+ .static .pp{top:auto}
+}

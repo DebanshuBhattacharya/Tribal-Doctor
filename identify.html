@@ -35,6 +35,8 @@
          language (palette, glass navbar, arches, waves, buttons, footer) from
          style.css without loading it, so the two files' rules cannot clash. -->
     <link rel="stylesheet" href="identify.css" />
+    <link rel="stylesheet" href="back-button.css" />
+    <script src="back-button.js" defer></script>
   </head>
 
   <body>
@@ -179,6 +181,9 @@
       <!-- ============ HERO: headline + drop zone ============ -->
       <section id="hero" aria-labelledby="pageTitle">
         <div class="hero-copy">
+    <a href="index.html" class="back-btn" aria-label="Go back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
+    </a>
           <p class="eyebrow" data-reveal>AI plant identification</p>
 
           <h1 id="pageTitle">
@@ -229,6 +234,9 @@
       <!-- ============ STAGE: photo on the left, results on the right ============ -->
       <section id="stage" data-state="idle" hidden aria-label="Identification">
         <aside class="side">
+    <a href="index.html" class="back-btn" aria-label="Go back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
+    </a>
           <div class="frame-wrap" id="previewContainer">
             <div class="frame">
               <img id="plantPreview" alt="Your uploaded plant photo" />

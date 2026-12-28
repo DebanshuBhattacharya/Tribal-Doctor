@@ -17,6 +17,8 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="scan-medicine.css" />
     <link rel="stylesheet" href="page-transition.css" />
+    <link rel="stylesheet" href="back-button.css" />
+    <script src="back-button.js" defer></script>
 
     <script>
       document.documentElement.classList.add("js");
@@ -131,6 +133,12 @@
       <header class="sm-head">
         <div class="sm-spread">
           <div class="sm-story">
+            <a href="index.html" class="back-btn" aria-label="Go back">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M11 18l-6-6 6-6" />
+              </svg>
+            </a>
             <h1>
               <span class="sm-line"><span>Modern medicine.</span></span>
               <span class="sm-line sm-line-em"
