@@ -160,21 +160,18 @@
     const sub = $(".hero-sub");
     const ctas = $(".hero-ctas");
     const stats = $(".hero-stats");
-    const tunnelEl = $("#heroTunnel");
 
     // Each heading line's text sits below its clipping mask, then slides up into it.
     gsap.set(inners, { yPercent: 118 });
     gsap.set(eyebrow, { opacity: 0, y: 10 });
     gsap.set([sub, stats], { opacity: 0, y: 16 });
     gsap.set(ctas, { opacity: 0, y: 12 });
-    gsap.set(tunnelEl, { opacity: 0 });
 
     const tl = gsap.timeline({
       paused: true,
       defaults: { ease: "power3.out" },
     });
-    tl.to(tunnelEl, { opacity: 1, duration: 1.4, ease: "power2.out" }, 0.1)
-      .to(eyebrow, { opacity: 1, y: 0, duration: 0.7 }, 0.1)
+    tl.to(eyebrow, { opacity: 1, y: 0, duration: 0.7 }, 0.1)
       .to(
         inners,
         { yPercent: 0, duration: 1.05, ease: "power4.out", stagger: 0.12 },
@@ -684,204 +681,6 @@
   // checkImgs();
   // window.addEventListener("load", () => setTimeout(checkImgs, 50));
 
-  /* ---- hero: perspective tunnel (cards fly toward the camera as you scroll) ---- */
-  function initTunnel() {
-    const root = $("#heroTunnel");
-    const plane = $("#tunnelPlane");
-    const cue = $("#tunnelCue");
-    const head = $(".hero-heading");
-    const supports = $$(".hero-pre, .hero-extras");
-    if (!root || !plane) return null;
-
-    // piecewise-linear lookup, like framer-motion's useTransform(value, xs, ys)
-    const keys = (v, xs, ys) => {
-      if (v <= xs[0]) return ys[0];
-      for (let k = 1; k < xs.length; k++) {
-        if (v <= xs[k])
-          return (
-            ys[k - 1] +
-            ((v - xs[k - 1]) / (xs[k] - xs[k - 1])) * (ys[k] - ys[k - 1])
-          );
-      }
-      return ys[ys.length - 1];
-    };
-
-    const DATA = [
-      [
-        "https://images.openai.com/static-rsc-4/n2G28nW2dmiFcuFpgfVZN46vqvwg97mHPOJ2BqOThsJof8e78pYsux510ribE_MzNY2E7Cq7riDWUfzM3y-TjQ3kIjTYa5CmDH0rWfnMED0QC5K1ML5rsVyVAwhX9PhbPrHo12ZOhsGcM9Ff6AOz0Yf1-pvw-G0Qo71cnTjmYpw?purpose=inline",
-        "Lemongrass",
-      ],
-      [
-        "https://images.openai.com/static-rsc-4/YYHd5J7ip4TPUAOnpX5bk14QdcSu6U9nDzqmOK5Dp67moT8UjZBq0epOzR3u65jUHnnYTsPE__Ghve-2d7ODY9yKob9PikZgiVJC1gE2Wc2VNH95B55cgHSrwp902KfrzHHDD5N8o1bkxE7w5ITIRPSefUVPUPCUIWx7l1EGzySDqGDH7J3wHs9MFfjn9ClI?purpose=fullsize",
-        "Ashwagandha",
-      ],
-      [
-        "https://images.openai.com/static-rsc-4/8rq6l8Uz-LQbVsq3HJRCfoc750z6VZctD7H3gIpa6u0cfPms4QDlQr3_vszBRuslceDeOW1kSLytx47opUzNJdMUy-JLUGCkL1isrJcCsfO8PZEY1Kgpf_aDYfpGYYMZJ-Cxp4c6RJX5jCHU6drbPmDdIF0WwSajSpYQM68Gl_BvDYl8j88P26B1xXPId5G3?purpose=fullsize",
-        "Shatavari",
-      ],
-      [
-        "https://images.openai.com/static-rsc-4/7Njmer-qgbehj-JHpKmtb3AcaRGF4rfUJEbt9btNYGPyvlbqeWx8FfK14gLJmMbdrWSn1094C8aizLxUCt40w-r0JSIMCtC4HQF8EEJOVmPPBjgqJaSiCNGvVhwSz5HHHkJKsNIXS63jQKg5EgwLOmX5jN4VsKLJh78I61WCUP8?purpose=inline",
-        "Sarpagandha",
-      ],
-      [
-        "https://images.openai.com/static-rsc-4/j5UHknmKJPkD_NV4AwLfn1IfU6P6TmNONum2q277H42taCjnvZxugJBgE1_fxqobXvMLXSkKvS8nmtRahWlLquoVAN7OMiA5ZLtrqSdgK7GWm1SLwon6DzQegCdcBVsQvJck_kTB1Pz6rcEN7IYH03gh05A817OrDv1ycL0Eyro?purpose=inline",
-        "Bhringraj",
-      ],
-      [
-        "https://images.openai.com/static-rsc-4/xGIgIKU8SZSJiFpRvbR-bHyozKYQSjIm3gdvMP2a6jwY6j-74SBvbe7risoO3W-pKh0zvE4vW35GMRogAN7J0GwbXamO1Rl_2HRDnjujjv1dT44hc1jHc9-peGQDSnR5zJRx_VUl3mSrcXpqyDZJjpRvu11jtCbE4ZxKOe6nggs?purpose=inline",
-        "Arjun",
-      ],
-      [
-        "https://images.openai.com/static-rsc-4/LkRFCatm7pGn8FwtlsJYZCG0kI0Tx0-ndLxm6EMTtk-AWbjKlAETwTZJh063x9mA7pJblHm8OHb05R4xOJ6Risdfp4Q2h7pDWGX-mZofZxITovL5Ex9s-2QYeoqk6Wz74YE9VsnMaCubMv3ILR_nvJZfb2TKTXItDD4Ue6jMUYM?purpose=inline",
-        "Aloevera",
-      ],
-      [
-        "https://images.openai.com/static-rsc-4/DX39gjFsR6zB-IfqRdWWNR_dgGQv6dY5WdS4RG84RiEI6wtkry5ZkUFZ9qDUfy-F0yzfuj02a_qangIT1OqM_V3dx8wCjE6A8a4wVsDraZoqCJlGV1lo88A9Knt75tHg6E8QQ7bpmAN0YRV3OHFvFSDukxcKdJmMKOto3rKO_QuIYkQvQuILIoyvb4o-mVDp?purpose=inline",
-        "Palash",
-      ],
-      [
-        "https://images.openai.com/static-rsc-4/xlrWx7dTICCHcDMDPmdoexYVdhG2wIgRMNVSP1utIx-5vDLqqf0thp1Z1cEKe8pJrcYT_Fwm6JxkBumZJXQ3qM9Fp0G_4rqfjy9ieFG-L1o5csCcQkquO1E7hHAxTSfUE_HZ8GTNEmY_QWE_3480KbgUYyRcIqXT5wZLW6Mch6dUZl5kGt5Fxl-gcPQeru5Q?purpose=fullsize",
-        "Betel leaf",
-      ],
-    ];
-    const N = DATA.length,
-      SPAN = 0.55;
-    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-
-    const cards = DATA.map(([src, title], i) => {
-      const ang = i * 137.5 * (Math.PI / 180);
-      const el = document.createElement("figure");
-      el.className = "tunnel-card";
-      const img = document.createElement("img");
-      img.src = src;
-      img.alt = title;
-      img.draggable = false;
-      img.decoding = "async";
-      img.addEventListener("error", () => el.classList.add("no-img"));
-      const cap = document.createElement("figcaption");
-      cap.textContent = title;
-      el.append(img, cap);
-      el.style.zIndex = i + 1;
-      plane.appendChild(el);
-      return {
-        el,
-        cos: Math.cos(ang),
-        sin: Math.sin(ang),
-        rx: 0.28 + (i % 3) * 0.08,
-        ry: 0.26 + (i % 2) * 0.09,
-        rot: (i % 2 === 0 ? 1 : -1) * (3 + (i % 5) * 2),
-        start: (i / N) * (1 - SPAN),
-      };
-    });
-
-    const S = { w: 1, h: 1, mobile: false };
-    const target = { p: 0, x: 0, y: 0 };
-    const cur = { p: 0, x: 0, y: 0 };
-    let active = false,
-      raf = 0;
-
-    function measure() {
-      S.w = root.clientWidth || 1;
-      S.h = root.clientHeight || 1;
-      S.mobile = window.innerWidth < 768;
-      const cw = S.mobile
-        ? clamp(S.w * 0.38, 130, 180)
-        : clamp(S.w * 0.2, 180, 270);
-      root.style.setProperty("--cw", cw + "px");
-      root.style.setProperty("--persp", (S.mobile ? 900 : 1200) + "px");
-      // redraw in place: resetting progress here made the cards rewind on mobile
-      render();
-    }
-
-    function render() {
-      // headline: bold and compact at rest, then grows and fades as the photos come forward.
-      // Supporting copy + buttons fade away sooner so they never sit under the photos.
-      const sp = clamp(cur.p, 0, 1);
-      if (head && !reduce) {
-        head.style.transform = `scale(${keys(sp, [0, 0.65, 1], S.mobile ? [1, 1.3, 1.45] : [1, 1.9, 2.4]).toFixed(3)})`;
-        head.style.opacity = keys(sp, [0, 0.08, 0.6, 1], [1, 1, 0, 0]).toFixed(
-          3,
-        );
-      }
-      const so = reduce ? 1 : keys(sp, [0, 0.04, 0.2], [1, 1, 0]);
-      supports.forEach((el) => {
-        el.style.opacity = so.toFixed(3);
-        el.style.pointerEvents = so > 0.5 ? "auto" : "none";
-      });
-      const farZ = S.mobile ? -1200 : -1700,
-        nearZ = S.mobile ? 350 : 500;
-      const pan = S.mobile ? 20 : 45;
-      for (const c of cards) {
-        const loc = clamp((cur.p - c.start) / SPAN, 0, 1);
-        const z = farZ + (nearZ - farZ) * loc;
-        let o;
-        if (loc <= 0) o = 0;
-        else if (loc < 0.18) o = loc / 0.18;
-        else if (loc <= 0.82) o = 1;
-        else if (loc < 0.98) o = (0.98 - loc) / 0.16;
-        else o = 0;
-        const x = c.cos * S.w * c.rx - cur.x * pan;
-        const y = c.sin * S.h * c.ry - cur.y * pan;
-        c.el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), ${z.toFixed(1)}px) rotateZ(${c.rot}deg)`;
-        c.el.style.opacity = o.toFixed(3);
-      }
-    }
-
-    let last = 0;
-    function tick(now) {
-      raf = 0;
-      // same easing speed on 60, 90 and 120 Hz screens
-      const frames = last ? Math.min((now - last) / 16.67, 4) : 1;
-      last = now;
-      const ease = (k) => 1 - Math.pow(1 - k, frames);
-      const dp = target.p - cur.p,
-        dx = target.x - cur.x,
-        dy = target.y - cur.y;
-      if (Math.abs(dp) > 1e-4 || Math.abs(dx) > 1e-3 || Math.abs(dy) > 1e-3) {
-        cur.p += dp * ease(0.12);
-        cur.x += dx * ease(0.06);
-        cur.y += dy * ease(0.06);
-        render();
-      }
-      if (active) raf = requestAnimationFrame(tick);
-    }
-    function setActive(v) {
-      active = v;
-      last = 0;
-      if (v && !raf) raf = requestAnimationFrame(tick);
-    }
-
-    // scroll progress 0..1 -> tunnel progress (starts partway in so cards are visible immediately)
-    function setProgress(sp) {
-      target.p = sp;
-      if (cue) cue.style.opacity = clamp(1 - sp * 6, 0, 1);
-      if (!raf && active) raf = requestAnimationFrame(tick);
-    }
-
-    // tilt follows a mouse only; on touch it made the cards jump while scrolling
-    if (!reduce && window.matchMedia("(pointer: fine)").matches) {
-      window.addEventListener(
-        "pointermove",
-        (e) => {
-          target.x = (e.clientX / window.innerWidth - 0.5) * 2;
-          target.y = (e.clientY / window.innerHeight - 0.5) * 2;
-        },
-        { passive: true },
-      );
-    }
-    new IntersectionObserver((es) => setActive(es[0].isIntersecting)).observe(
-      root,
-    );
-    window.addEventListener("resize", measure);
-    measure();
-    if (reduce) {
-      target.p = cur.p = 0.5;
-      render();
-    }
-    return { setProgress };
-  }
-  const tunnel = initTunnel();
-
   if (reduce || !window.gsap || !window.ScrollTrigger) return;
 
   const splitWords = (el) => {
@@ -904,21 +703,44 @@
     const scrub = 1.1;
 
     /* =========================== HERO =========================== */
+    /* The hero pins: photos rise a little, then the centre photo zooms in. */
     const hero = $(".hero");
-    if (hero && tunnel) {
-      // The hero pins for a while; scrolling flies the camera through the tunnel.
-      // (No wheel hijacking, so normal page scrolling keeps working.)
-      const pinLen = wide ? "+=150%" : "+=110%";
-      ScrollTrigger.create({
-        trigger: hero,
-        start: "top top",
-        end: pinLen,
-        pin: true,
-        anticipatePin: 1,
-        refreshPriority: 1,
-        onUpdate: (self) => {
-          tunnel.setProgress(self.progress);
+    if (hero && $(".hero-zoom", hero)) {
+      hero.classList.add("is-zooming");
+      const zoom = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: wide ? "+=220%" : "+=180%",
+          pin: true,
+          scrub: 0.4,
+          // the navbar's blur is costly to redraw over moving photos
+          onToggle: (self) => document.documentElement.classList.toggle("hero-zooming", self.isActive),
+          anticipatePin: 1,
+          refreshPriority: 1,
         },
+      });
+      const shade = document.createElement("div");
+      shade.className = "zoom-shade";
+      $(".hero-zoom", hero).append(shade);
+      // decode the photos up front rather than mid-scroll
+      $$(".zoom-layer img", hero).forEach((img) => img.decode().catch(() => {}));
+      // weaker laptops draw two fewer photos
+      if ((navigator.hardwareConcurrency || 8) <= 4) {
+        $$(".zoom-layer", hero).slice(5).forEach((layer) => layer.remove());
+      }
+      const layers = $$(".zoom-layer", hero);
+      // 1. photos move up while the text lifts away
+      zoom
+        .fromTo(layers, { y: () => window.innerHeight * 0.12 }, { y: 0, duration: 0.35 }, 0)
+        .to($(".hero-grid", hero), { autoAlpha: 0, y: -80, duration: 0.3 }, 0.05)
+        .to($(".zoom-shade", hero), { opacity: 0, duration: 0.3 }, 0.15);
+      // 2. zoom through to the centre photo
+      layers.forEach((layer, i) => {
+        // the centre photo is full size and scaled down, so it stays sharp
+        if (i === 0) zoom.fromTo(layer, { scale: 0.25 }, { scale: 1, duration: 0.65 }, 0.35);
+        else zoom.to(layer, { scale: [4, 5, 6, 5, 6, 8, 9][i], duration: 0.65 }, 0.35);
       });
     }
 

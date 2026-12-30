@@ -2961,119 +2961,10 @@ body.menu-open .navbar-inner {
   position: relative;
   overflow: hidden;
 }
-.hero-tunnel {
-  position: absolute;
-  z-index: 0;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 30%;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 30%);
-  --cw: 220px;
-  --persp: 1200px;
-}
-.tunnel-stage {
-  position: absolute;
-  inset: 0;
-  perspective: var(--persp);
-}
-.tunnel-plane {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  pointer-events: none;
-}
-.tunnel-card {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: var(--cw);
-  aspect-ratio: 4 / 5;
-  margin: 0;
-  border-radius: 18px;
-  overflow: hidden;
-  background: linear-gradient(160deg, #205544, #0f261e);
-  border: 1px solid rgba(243, 235, 221, 0.22);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
-  opacity: 0;
-  pointer-events: auto;
-  cursor: pointer;
-  user-select: none;
-  will-change: transform, opacity;
-  transition:
-    border-color 0.4s ease,
-    box-shadow 0.4s ease;
-}
-.tunnel-card:hover {
-  border-color: var(--sage);
-  box-shadow: 0 24px 60px rgba(233, 133, 112, 0.28);
-}
-.tunnel-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  filter: brightness(0.9) saturate(0.95);
-  transition: transform 0.7s ease;
-}
-.tunnel-card:hover img {
-  transform: scale(1.1);
-}
-.tunnel-card.no-img img {
-  visibility: hidden;
-}
-.tunnel-card figcaption {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 36px 14px 14px;
-  background: linear-gradient(to top, rgba(9, 25, 20, 0.85), transparent);
-  font: 600 0.68rem/1 var(--font-sans);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(243, 235, 221, 0.95);
-}
-.tunnel-cue {
-  position: absolute;
-  right: 6%;
-  bottom: 7%;
-  z-index: 3;
-  font: 600 0.68rem/1 var(--font-sans);
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: rgba(243, 235, 221, 0.7);
-  pointer-events: none;
-}
 @media (max-width: 1024px) {
-  .hero-tunnel {
-    left: 0;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
   /* darken so the copy stays readable over the cards */
-  .hero-tunnel::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-      180deg,
-      rgba(9, 25, 20, 0.55),
-      rgba(9, 25, 20, 0.88)
-    );
-  }
-  .tunnel-card {
-    pointer-events: none;
-  }
-  .tunnel-cue {
-    display: none;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tunnel-card,
-  .tunnel-card img {
-    transition: none;
-  }
 }
 
 /* ==========================================================================
@@ -3200,24 +3091,6 @@ body.menu-open .navbar-inner {
 }
 
 /* tunnel now spans the whole hero, with a soft scrim so the text stays readable */
-.hero-tunnel {
-  left: 0;
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-.hero-tunnel::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  background: radial-gradient(
-    ellipse 46% 44% at 50% 50%,
-    rgba(9, 25, 20, 0.8) 0%,
-    rgba(9, 25, 20, 0.5) 55%,
-    transparent 100%
-  );
-}
 .hero-visual::before {
   left: calc(50% - var(--ring) / 2);
   top: 50%;
@@ -3227,20 +3100,7 @@ body.menu-open .navbar-inner {
   left: calc(50% - 3px);
   top: calc(50% - var(--ring) / 2 - 3px);
 }
-.tunnel-cue {
-  right: auto;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 4%;
-}
 @media (max-width: 1024px) {
-  .hero-tunnel::after {
-    background: linear-gradient(
-      180deg,
-      rgba(9, 25, 20, 0.6),
-      rgba(9, 25, 20, 0.85)
-    );
-  }
 }
 
 /* ==========================================================================
@@ -3306,15 +3166,6 @@ body.menu-open .navbar-inner {
 }
 
 /* photographs sit above the text; drop the scrim that used to dim them */
-.hero-tunnel {
-  z-index: 2;
-}
-.hero-tunnel::after {
-  content: none;
-}
-.tunnel-cue {
-  z-index: 3;
-}
 
 @media (max-width: 640px) {
   .hero-heading {
@@ -6725,4 +6576,83 @@ html.js {
     opacity: 0;
     transform: translateY(10px);
   }
+}
+/* ---- hero zoom parallax ---- */
+.hero { position: relative; overflow: hidden; }
+.hero .hero-grid { position: relative; z-index: 1; }
+.hero-zoom { display: none; }
+.hero.is-zooming .hero-zoom {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.zoom-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  will-change: transform;
+}
+.zoom-layer img {
+  grid-area: 1 / 1;
+  position: relative;
+  width: var(--w, 25vw);
+  height: var(--h, 25vh);
+  top: var(--y, 0);
+  left: var(--x, 0);
+  object-fit: cover;
+  filter: brightness(0.4);
+}
+.zoom-layer:nth-child(2) img { --w: 35vw; --h: 30vh; --x: 5vw; --y: -30vh; }
+.zoom-layer:nth-child(3) img { --w: 20vw; --h: 45vh; --x: -25vw; --y: -10vh; }
+.zoom-layer:nth-child(4) img { --x: 27.5vw; }
+.zoom-layer:nth-child(5) img { --w: 20vw; --x: 5vw; --y: 27.5vh; }
+.zoom-layer:nth-child(6) img { --w: 30vw; --x: -22.5vw; --y: 27.5vh; }
+.zoom-layer:nth-child(7) img { --w: 15vw; --h: 15vh; --x: 25vw; --y: 22.5vh; }
+/* ---- hero zoom: smoother scrolling ---- */
+.hero-zoom { z-index: 0; }
+.zoom-layer img { filter: none; }
+.zoom-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.6);
+  will-change: opacity;
+}
+.zoom-layer:first-child { grid-template: 100% / 100%; }
+.zoom-layer:first-child img { width: 100%; height: 100%; }
+html.hero-zooming .navbar,
+html.hero-zooming .navbar * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ---- hero text contrast ---- */
+.hero .hero-copy { isolation: isolate; }
+.hero .hero-copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -16% 0 12%;
+  width: min(66rem, 100%);
+  margin-inline: auto;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgba(5, 20, 15, 0.88) 0%,
+    rgba(5, 20, 15, 0.72) 38%,
+    rgba(5, 20, 15, 0.36) 68%,
+    rgba(5, 20, 15, 0) 100%
+  );
+}
+/* drop-shadow, not text-shadow: the heading's reveal mask would clip the latter */
+.hero .hero-heading { filter: drop-shadow(0 2px 12px rgba(5, 20, 15, 0.7)); }
+.hero .hero-sub {
+  color: #f3ebdd;
+  text-shadow: 0 1px 8px rgba(5, 20, 15, 0.8);
+}
+.hero .hero-ctas .btn:last-child {
+  background-color: rgba(5, 20, 15, 0.55);
+  border-color: rgba(243, 235, 221, 0.6);
 }
