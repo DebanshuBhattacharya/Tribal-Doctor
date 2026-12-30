@@ -196,6 +196,8 @@
     const n = note(p);
     $("dNotes").hidden = !n;
     if (n) $("dFacts").replaceChildren(...FACTS.flatMap(([key, label]) => [el("dt", "", label), el("dd", "", n[key])]));
+    if (n) $("dFacts").querySelectorAll("dd").forEach((d, i) => (d.dataset.label = FACTS[i][1]));
+    if (n) [...$("dFacts").children].forEach((c, i) => c.style.setProperty("--i", i));
     const aliases = [].concat(p.aliases || []);
     $("dName").textContent = p.english_name;
     $("dLatin").textContent = p.scientific_name;
@@ -231,9 +233,22 @@
     }
   }
 
-  // ---------- the card cracks, shatters, and the pot rises out ----------
-  const POT = "assets/models/potted-plant.png";
-  new Image().src = POT; // have it ready before the first click
+  // ---------- the card cracks, shatters, and a field guide rises out ----------
+  // An open field guide, drawn here so no image file is needed. It shows the clicked plant's name.
+  const bookFor = (p) => {
+    const xml = (t) => String(t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const text = (y, size, value, extra = "") => `<text x='126' y='${y}' text-anchor='middle' font-family='Georgia, serif' font-size='${size}' fill='#23402f' ${extra}>${xml(value)}</text>`;
+    const fit = (t, size) => Math.min(size, 300 / Math.max(String(t || "").length, 1));
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='440' height='320' viewBox='0 0 440 320'>
+<rect x='6' y='20' width='428' height='290' rx='14' fill='#1f4a37'/>
+<path d='M22 34Q130 8 220 40V296Q130 270 22 290Z' fill='#f7f1e1'/><path d='M418 34Q310 8 220 40V296Q310 270 418 290Z' fill='#efe6cf'/>
+<path d='M220 40V296' stroke='#b7a57f' stroke-width='3'/>
+${text(130, fit(p.english_name, 30), p.english_name)}${text(166, fit(p.scientific_name, 17), p.scientific_name, "font-style='italic'")}${text(204, 18, p.hindi_name)}
+<path d='M322 262C316 200 334 150 320 80' fill='none' stroke='#2f5d46' stroke-width='5' stroke-linecap='round'/>
+<path fill='#5f9470' d='M320 220C284 226 260 206 256 182C292 178 316 194 320 220ZM324 182C358 188 382 164 386 138C354 134 328 154 324 182ZM325 138C292 140 270 120 266 98C298 96 322 112 325 138ZM320 92C306 74 308 60 322 48C336 62 336 76 320 92Z'/>
+<path d='M360 30V96L372 84L384 96V34Z' fill='#a3432f'/></svg>`;
+    return "data:image/svg+xml," + encodeURIComponent(svg);
+  };
   const CRACK = 420, FLIGHT = 1300, FADE = 260, GRAVITY = 2300; // milliseconds, and px per second squared
   const rand = (min, max) => min + Math.random() * (max - min);
   const clamp = (v) => Math.min(Math.max(v, 0), 1);
@@ -275,7 +290,7 @@
   }
 
   async function breakOut(card, style) {
-    if (!motion || !card.animate) return $("dialog").showModal();
+    if (!motion || !card.animate) return showDetails();
     breaking = true;
     const layer = el("div", "burst", "");
     layer.dataset.style = style;
@@ -293,6 +308,7 @@
         const piece = card.cloneNode(true);
         piece.classList.remove("pre", "in");
         piece.classList.add("shard");
+        if (card.matches(":hover")) piece.classList.add("lit");
         piece.style.clipPath = `polygon(${points.map((p) => `${p.x.toFixed(1)}px ${p.y.toFixed(1)}px`).join(",")})`;
         piece.style.backgroundImage = `linear-gradient(${rand(0, 360)}deg, rgba(255,255,255,.7), transparent 45%, rgba(60,40,20,.18))`;
         const cx = points.reduce((s, p) => s + p.x, 0) / points.length, cy = points.reduce((s, p) => s + p.y, 0) / points.length;
@@ -315,7 +331,7 @@
       const crumbs = Array.from({ length: 36 }, (_, i) => {
         const node = el("i", "crumb", "");
         const size = rand(3, 9), angle = rand(0, Math.PI * 2), speed = rand(120, 620);
-        Object.assign(node.style, { left: `${impact.x}px`, top: `${impact.y}px`, width: `${size}px`, height: `${size * rand(0.6, 1)}px`, background: ["#5a3720", "#3d2414", "#b9774f", "#4d2f1b"][i % 4] });
+        Object.assign(node.style, { left: `${impact.x}px`, top: `${impact.y}px`, width: `${size}px`, height: `${size * rand(0.6, 1)}px`, background: ["#4f8a62", "#2f5d46", "#b9844f", "#cfe8df"][i % 4] });
         return { node, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - rand(120, 380), spin: rand(-700, 700) };
       });
 
@@ -335,10 +351,10 @@
       const flash = el("div", "burst-flash", "");
       Object.assign(flash.style, { left: `${impact.x}px`, top: `${impact.y}px` });
       const pot = el("img", "burst-pot", "");
-      pot.src = POT;
+      pot.src = bookFor(current);
       pot.alt = "";
       await pot.decode().catch(() => {});
-      const height = Math.min(innerHeight * 0.58, 440);
+      const height = Math.min(innerHeight * 0.45, 320, innerWidth * 0.65); // keeps the wide book on screen
       const goal = { x: innerWidth / 2, y: innerHeight / 2 };
       Object.assign(pot.style, { height: `${height}px`, top: `${-height / 2}px`, visibility: "hidden" });
 
@@ -397,9 +413,9 @@
         draw(0);
         requestAnimationFrame(step);
       });
-      $("dialog").showModal();
+      showDetails();
     } catch {
-      $("dialog").showModal(); // never leave the visitor without the details
+      showDetails(); // never leave the visitor without the details
     } finally {
       layer.remove();
       breaking = false;
@@ -415,6 +431,112 @@
     broken = null;
   });
 
+  // ---------- leaves, popup header and tilt ----------
+  const leaf = (cls, vars) => {
+    const node = el("i", `pt-leaf ${cls}`, "");
+    node.setAttribute("aria-hidden", "true");
+    Object.entries(vars).forEach(([k, v]) => node.style.setProperty(k, v));
+    return node;
+  };
+  const head = el("div", "pop-head", "");
+  $("dName").before(head);
+  head.append($("dName"), $("dLatin"), $("dHindi"), $("dImage"));
+  const panel = (...nodes) => { const p = el("div", "pop-panel", ""); p.append(...nodes); return p; };
+  const about = panel($("dAliases"), $("dHerb"), $("dText"), $("dWiki"), $("dWiki").nextElementSibling);
+  const study_ = panel($("dNotes"));
+  const tabs = el("div", "pop-tabs", "");
+  const pick = (i) => {
+    [about, study_].forEach((p, k) => (p.hidden = k !== i));
+    [...tabs.children].forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+  };
+  ["About", "Study notes"].forEach((name, i) => {
+    const b = el("button", "", name);
+    b.type = "button";
+    b.addEventListener("click", () => pick(i));
+    tabs.append(b);
+  });
+  const actions = el("div", "pop-actions", "");
+  actions.append($("dStar"));
+  $("dToxic").after(tabs, about, study_, actions);
+  head.insertAdjacentHTML("beforeend", '<svg class="pop-vine" viewBox="0 0 190 90" aria-hidden="true"><path pathLength="1" d="M190 80C140 88 130 30 85 45S40 80 10 60"/><path pathLength="1" d="M140 60Q120 20 155 15Q165 45 140 60M85 45Q60 15 95 5Q112 30 85 45M48 69Q25 90 55 88Q68 72 48 69"/></svg>');
+
+  function showDetails() {
+    const d = $("dialog");
+    head.classList.toggle("toxic", TOXIC.has(current.scientific_name));
+    head.querySelectorAll(".pt-leaf").forEach((n) => n.remove());
+    if (motion) {
+      for (let i = 0; i < 22; i++) head.append(leaf("pt-burst", { "--x": `${Math.random() * 520 - 260}px`, "--y": `${Math.random() * 220 - 130}px`, "--r": `${Math.random() * 720 - 360}deg` }));
+    }
+    tabs.hidden = $("dNotes").hidden;
+    pick(0);
+    d.showModal();
+    d.scrollTop = 0;
+  }
+
+  let closing = false;
+  function closeDetails() {
+    const d = $("dialog");
+    if (!motion || !d.animate) return d.close();
+    if (closing) return;
+    closing = true;
+    d.animate([{}, { opacity: 0, transform: "translateY(60px) scale(.7) rotate(-4deg)" }], { duration: 280, easing: "ease-in" })
+      .onfinish = () => { closing = false; d.close(); };
+  }
+  $("dialog").addEventListener("cancel", (e) => { e.preventDefault(); closeDetails(); });
+  $("dialog").addEventListener("click", (e) => { if (e.target === $("dialog")) closeDetails(); });
+
+  if (motion) {
+    const top = document.querySelector(".page-head");
+    for (let i = 0; i < 12; i++) top.append(leaf("pt-fall", { left: `${i * 8.5}%`, "--t": `${7 + (i % 5)}s`, "--d": `${(i * 7) % 9}s` }));
+  }
+
+  // ---------- sparks, spotlight, popup progress and typing hint ----------
+  const bar = el("div", "pop-progress", "");
+  bar.setAttribute("aria-hidden", "true");
+  $("dialog").prepend(bar);
+  const read = () => {
+    const d = $("dialog"), max = d.scrollHeight - d.clientHeight;
+    bar.style.transform = `scaleX(${max > 4 ? d.scrollTop / max : 0})`;
+  };
+  $("dialog").addEventListener("scroll", read, { passive: true });
+  $("dialog").addEventListener("close", () => (bar.style.transform = "scaleX(0)"));
+
+  function sparks(x, y, host, count) {
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * Math.PI * 2, far = 30 + Math.random() * 50;
+      const n = leaf("pt-burst pt-spark", { "--x": `${Math.cos(a) * far}px`, "--y": `${Math.sin(a) * far}px`, "--r": `${Math.random() * 540 - 270}deg` });
+      Object.assign(n.style, { left: `${x}px`, top: `${y}px` });
+      n.addEventListener("animationend", () => n.remove());
+      host.append(n);
+    }
+  }
+
+  if (motion) {
+    document.addEventListener("click", (e) => {
+      const hit = e.target.closest(".lib-star, #dStar, .btn, .lib-letters button, .lib-choice, .pop-head");
+      if (!hit || !e.clientX) return; // keyboard clicks have no position
+      const big = hit.matches(".lib-star, #dStar, .pop-head, .lib-choice");
+      sparks(e.clientX, e.clientY, hit.closest("dialog") || document.body, big ? 14 : 7);
+    }, true);
+
+    // the search box types out example names while it is idle
+    const names = ["Neem", "तुलसी", "Withania", "Aloe", "Haldi"];
+    let word = 0, at = 0, step = 1;
+    const type = () => {
+      const box = $("search");
+      let wait = 120;
+      if (document.activeElement !== box && !box.value) {
+        const chars = [...names[word]];
+        at += step;
+        box.placeholder = `Search plants… try ${chars.slice(0, at).join("")}`;
+        if (at >= chars.length) { step = -1; wait = 1400; }
+        else if (at <= 0) { step = 1; word = (word + 1) % names.length; }
+      }
+      setTimeout(type, wait);
+    };
+    type();
+  }
+
   $("dStar").addEventListener("click", () => { toggle(current); render(shown); });
   $("quizList").addEventListener("click", quiz);
   $("quizClose").addEventListener("click", () => $("quiz").close());
@@ -429,7 +551,7 @@
   $("search").addEventListener("input", reset);
   $("toxicOnly").addEventListener("change", reset);
   $("more").addEventListener("click", () => { const still = shown; shown += PAGE; render(still); });
-  $("close").addEventListener("click", () => $("dialog").close());
+  $("close").addEventListener("click", closeDetails);
 
   $("hamburger").addEventListener("click", () => {
     const isOpen = $("mobileMenu").classList.toggle("open");
@@ -440,6 +562,7 @@
   ["All", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].forEach((name) => {
     const b = el("button", "", name);
     b.type = "button";
+    b.style.setProperty("--i", $("letters").children.length);
     b.setAttribute("aria-pressed", String(name === "All"));
     b.addEventListener("click", () => {
       letter = name === "All" ? "" : name;

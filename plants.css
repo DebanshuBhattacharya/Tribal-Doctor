@@ -79,7 +79,6 @@
 .lib-page .lib-dialog { width: min(560px, calc(100vw - 24px)); max-height: 90vh; padding: 0; }
 .lib-page .lib-dialog::backdrop { background: rgba(5, 18, 13, 0.82); backdrop-filter: blur(6px); }
 .lib-dialog .info { padding: 30px; }
-.lib-dialog .info img[hidden] { display: none; }
 .lib-dialog .lib-close { position: absolute; right: 16px; top: 8px; float: none; }
 @media (prefers-reduced-motion: no-preference) {
   .lib-dialog[open] .info > * { animation: lib-rise 0.6s var(--ease-out) 0.15s both; }
@@ -142,3 +141,131 @@
 .topic .calc label { display: block; margin: 8px 0; }
 .topic .calc input[type=number] { width: 140px; }
 .topic .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 32px; }
+
+/* ========== field-guide refresh ========== */
+.lib-page .lib-card { position: relative; overflow: hidden; min-height: 170px; border-radius: 6px 36px 6px 36px; }
+.lib-page .lib-search, .lib-page .shop-select { border: 1.5px solid var(--border); }
+.lib-page .lib-letters button[aria-pressed="true"] { border-radius: 4px 14px; }
+.lib-page :is(button, a, select, input):focus-visible { outline: 3px solid #d79a2b; outline-offset: 2px; }
+.pt-leaf { position: absolute; width: 16px; height: 16px; border-radius: 0 100% 0 100%; background: #6f9f72; pointer-events: none; }
+.lib-page .page-head { position: relative; overflow: hidden; }
+
+/* popup: a specimen sheet with a canopy header */
+.lib-page #dialog { border-radius: 10px 48px 10px 48px; box-shadow: 0 30px 80px rgba(0,0,0,.5); overflow-x: hidden; }
+.pop-head { position: relative; overflow: hidden; margin: -30px -30px 18px; padding: 44px 30px 28px; background: radial-gradient(circle at 85% 0, #3a6b58, #102d23 70%); color: #f7f1e1; }
+.pop-head.toxic { background: radial-gradient(circle at 85% 0, #a3432f, #3b120d 70%); }
+.lib-dialog .pop-head h2 { position: relative; color: inherit; font-size: clamp(36px, 9vw, 52px); line-height: 1.05; }
+.lib-dialog .pop-head .lib-latin { position: relative; color: inherit; opacity: .8; }
+.pop-vine { position: absolute; right: 0; bottom: 0; width: 190px; fill: none; stroke: #9fc7a2; stroke-width: 2; stroke-linecap: round; opacity: .6; }
+.lib-page #dialog .lib-close { z-index: 3; width: 40px; height: 40px; border-radius: 50%; color: #f7f1e1; background: rgba(255,255,255,.14); }
+#dFacts { display: grid; gap: 8px; }
+#dFacts dt { margin: 0; }
+#dFacts dd { margin: -8px 0 0; padding: 0 0 8px; border-bottom: 1px dashed var(--border); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lib-page .burst .shard { transform: none; }
+  .lib-page .lib-letters button { animation: pt-pop .5s var(--ease-out) calc(.6s + var(--i) * 25ms) backwards; }
+  .lib-page .lib-star:hover { animation: pt-wiggle .6s ease; }
+  .lib-page .lib-star[aria-pressed="true"], .lib-page #dStar[aria-pressed="true"] { animation: pt-beat .5s ease; }
+  .lib-page .lib-count, .lib-page .lib-tag { animation: lib-fade .6s ease; }
+  .lib-page .lib-more:hover, .lib-page .lib-controls .btn:hover { transform: translateY(-3px); }
+  .pt-fall { top: -20px; opacity: 0; animation: pt-fall var(--t) linear var(--d) infinite; }
+  .pt-burst { left: 50%; top: 60%; animation: pt-burst 1.3s cubic-bezier(.15,.7,.3,1) both; }
+  .pop-vine path { stroke-dasharray: 1; animation: pt-draw 1.6s ease .3s both; }
+  .lib-dialog[open] .info > :nth-child(2) { animation-delay: .22s; }
+  .lib-dialog[open] .info > :nth-child(n+3) { animation-delay: .3s; }
+  .lib-dialog[open] .info > :nth-child(n+6) { animation-delay: .42s; }
+  .lib-dialog[open] .info > :nth-child(n+9) { animation-delay: .54s; }
+  .lib-page #dialog .info > .pop-head { animation: none; }
+  .lib-page #dialog .info > .lib-warning:not([hidden]) { animation: pt-wiggle .7s ease .5s; }
+  .lib-dialog[open] #dFacts > * { animation: lib-rise .5s var(--ease-out) both; animation-delay: calc(.4s + var(--i) * 60ms); }
+  .lib-page .lib-choice { transition: transform .25s; }
+  .lib-page .lib-choice:not(:disabled):hover { transform: translateX(8px); }
+  .lib-page .lib-choice.right { animation: pt-beat .5s ease; }
+  .lib-page .lib-choice.wrong { animation: pt-wiggle .5s ease; }
+  .lib-page #quizBody > * { animation: lib-rise .45s var(--ease-out) both; }
+}
+@keyframes pt-pop { from { opacity: 0; transform: scale(.2) rotate(-40deg); } }
+@keyframes pt-wiggle { 20% { transform: translateX(-7px) rotate(-6deg); } 50% { transform: translateX(6px) rotate(5deg); } 75% { transform: translateX(-3px); } }
+@keyframes pt-beat { 40% { transform: scale(1.18); } }
+@keyframes pt-fall { 10%, 80% { opacity: .5; } to { transform: translate(60px, 320px) rotate(400deg); opacity: 0; } }
+@keyframes pt-burst { from { transform: scale(.2); } to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
+@keyframes pt-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pt-bloom { from { clip-path: circle(0); transform: scale(1.15); } to { clip-path: circle(100%); } }
+
+/* ========== more interactions ========== */
+.lib-dialog { scrollbar-width: none; }
+.lib-dialog::-webkit-scrollbar { display: none; }
+.pop-progress { position: sticky; top: 0; z-index: 4; height: 4px; margin-bottom: -4px; background: linear-gradient(90deg, #9fc7a2, #f0c869); transform: scaleX(0); transform-origin: left; }
+.pt-spark { position: fixed; z-index: 1001; width: 10px; height: 10px; }
+.pt-spark:nth-of-type(even) { background: #e0ae45; }
+.pop-head { cursor: pointer; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lib-page .lib-card strong, .lib-page .lib-card span { transition: transform .35s var(--ease-out); }
+  .lib-page .lib-card:hover strong { transform: translateX(6px); }
+  .lib-page .lib-card:hover .lib-latin { transform: translateX(3px); }
+  .lib-page :is(.lib-card, .btn, .lib-letters button):active { scale: .95; }
+  #dFacts dd { transition: padding .3s, border-color .3s; }
+  #dFacts dd:hover { padding-left: 10px; border-color: var(--forest); }
+  .lib-page #dialog .lib-close { transition: rotate .35s var(--ease-out); }
+  .lib-page #dialog .lib-close:hover { rotate: 90deg; }
+  .pop-vine { animation: pt-sway 5s ease-in-out 2s infinite alternate; transform-origin: 100% 100%; }
+}
+@keyframes pt-sway { to { rotate: 4deg; scale: 1.05; } }
+
+/* ========== card hover: green rises from the bottom ========== */
+.lib-page .lib-card { background-image: linear-gradient(var(--forest), var(--forest)); background-repeat: no-repeat; background-position: bottom; background-size: 100% 0; }
+.lib-page .burst .shard.lit { background-color: var(--forest); }
+.lib-page .lit, .lib-page .lit :is(strong, .lib-latin) { color: #f7f1e1; }
+@media (hover: hover) {
+  .lib-page .lib-card:is(:hover, :focus-visible) { background-size: 100% 100%; color: #f7f1e1; }
+  .lib-page .lib-card:is(:hover, :focus-visible) :is(strong, .lib-latin) { color: #f7f1e1; }
+  .lib-page .lib-card:is(:hover, :focus-visible) .lib-tag { color: #ffc2b5; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lib-page .lib-card { transition: background-size .45s var(--ease-out), color .3s, transform .45s var(--ease-out), box-shadow .45s; }
+  .lib-page .lib-card strong { transition: color .3s, transform .35s var(--ease-out); }
+}
+
+/* ========== popup layout ========== */
+.lib-page .lib-dialog#dialog { width: min(640px, calc(100vw - 20px)); }
+#dialog .pop-head { display: grid; grid-template-columns: 1fr auto; column-gap: 18px; align-content: end; align-items: center; min-height: 210px; }
+.pop-head > :is(h2, p) { grid-column: 1; position: relative; }
+.lib-dialog .pop-head p { margin: 4px 0 0; }
+.lib-dialog .pop-head #dImage { grid-column: 2; grid-row: 1 / span 3; position: relative; width: clamp(104px, 28vw, 180px); height: clamp(140px, 36vw, 230px); margin: 0; object-fit: cover; border-radius: 200px 200px 14px 14px; border: 4px solid rgba(247,241,225,.85); }
+.lib-dialog .pop-head #dImage[hidden] { display: none; }
+.pop-tabs { display: flex; gap: 4px; padding: 4px; margin: 0 0 14px; border-radius: 100px; background: var(--cream); }
+.pop-tabs[hidden], .pop-panel[hidden] { display: none; }
+.pop-tabs button { flex: 1; padding: 9px; border-radius: 100px; font-weight: 700; font-size: 14px; }
+.pop-tabs button[aria-pressed="true"] { background: var(--forest); color: #f7f1e1; }
+#dNotes h3 { margin-top: 0; }
+#dFacts { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+#dFacts > dt { display: none; }
+#dFacts dd { margin: 0; padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
+#dFacts dd::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 700; color: var(--muted); }
+.pop-actions { position: sticky; bottom: 0; z-index: 3; display: flex; justify-content: center; margin: 18px -30px -30px; padding: 12px 30px; background: var(--paper); border-top: 1px solid var(--border); }
+.lib-dialog .pop-actions #dStar { margin: 0; width: 100%; justify-content: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .lib-dialog .pop-head #dImage:not([hidden]) { animation: pt-bloom 1s var(--ease-out) both; transition: scale .5s var(--ease-out); }
+  .lib-dialog .pop-head #dImage:hover { scale: 1.05; }
+  .pop-panel > * { animation: lib-rise .45s var(--ease-out) both; }
+}
+/* ========== card hover: a sprig grows in the corner ========== */
+.lib-page .lib-card strong { align-self: flex-start; padding-right: 0; margin-right: 30px; background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat; }
+.lib-page .lib-card::after { content: ""; position: absolute; right: 8px; bottom: 0; width: 64px; height: 84px; pointer-events: none; transform: scale(0); transform-origin: 50% 100%; opacity: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 84'%3E%3Cpath d='M32 84C30 60 36 40 32 14' fill='none' stroke='%233a6b58' stroke-width='2.5'/%3E%3Cpath fill='%235f9470' d='M32 62C16 64 8 54 6 44C22 42 30 50 32 62ZM33 46C48 48 57 38 59 27C43 26 35 34 33 46ZM32 30C20 29 15 21 14 12C26 12 31 20 32 30ZM32 16C28 8 32 2 38 0C42 8 38 14 32 16Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+@media (hover: hover) {
+  .lib-page .lib-card:is(:hover, :focus-visible) strong { background-size: 100% 2px; }
+  .lib-page .lib-card:is(:hover, :focus-visible)::after { transform: scale(1); opacity: .9; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lib-page .lib-card strong { transition: background-size .45s var(--ease-out); }
+  .lib-page .lib-card::after { transition: transform .55s cubic-bezier(.3,1.6,.5,1), opacity .25s; }
+  .lib-page .lib-card:hover::after { animation: pt-nod 2.4s ease-in-out .55s infinite alternate; }
+}
+@keyframes pt-nod { to { rotate: 8deg; } }
+
+/* ========== lock the page behind the popup ========== */
+html:has(.lib-page) { scrollbar-gutter: stable; }
+html:has(.lib-dialog[open], .burst), html:has(.lib-dialog[open], .burst) body { overflow: hidden; }
+.lib-dialog, .lib-dialog::backdrop { overscroll-behavior: contain; }
