@@ -58,7 +58,7 @@
   .lib-page .lib-letters { animation: lib-rise 0.9s var(--ease-out) 0.6s both; }
 
   .lib-page .lib-card { transition: transform 0.45s var(--ease-out), box-shadow 0.45s ease, border-color 0.3s ease; }
-  .lib-page .lib-card:hover { transform: translateY(-6px); box-shadow: 0 16px 30px rgba(12, 32, 26, 0.14); }
+  .lib-page .lib-card:hover { transform: perspective(700px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)) translateY(-4px); box-shadow: 0 16px 30px rgba(12, 32, 26, 0.14); }
   .lib-page .lib-card.pre { opacity: 0; }
   .lib-page .lib-card.in { animation: lib-rise 0.8s var(--ease-out) backwards; }
 
@@ -202,9 +202,6 @@
 .pop-head { cursor: pointer; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .lib-page .lib-card strong, .lib-page .lib-card span { transition: transform .35s var(--ease-out); }
-  .lib-page .lib-card:hover strong { transform: translateX(6px); }
-  .lib-page .lib-card:hover .lib-latin { transform: translateX(3px); }
   .lib-page :is(.lib-card, .btn, .lib-letters button):active { scale: .95; }
   #dFacts dd { transition: padding .3s, border-color .3s; }
   #dFacts dd:hover { padding-left: 10px; border-color: var(--forest); }
@@ -214,18 +211,15 @@
 }
 @keyframes pt-sway { to { rotate: 4deg; scale: 1.05; } }
 
-/* ========== card hover: green rises from the bottom ========== */
-.lib-page .lib-card { background-image: linear-gradient(var(--forest), var(--forest)); background-repeat: no-repeat; background-position: bottom; background-size: 100% 0; }
-.lib-page .burst .shard.lit { background-color: var(--forest); }
-.lib-page .lit, .lib-page .lit :is(strong, .lib-latin) { color: #f7f1e1; }
+/* ========== card hover: soft sage spreads from the pointer, card leans towards it ========== */
+@property --r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.lib-page .lib-card { --hover-tint: #dfe8d8; background-image: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), var(--hover-tint) var(--r), transparent 0); }
+.lib-page .burst .shard.lit { background-color: var(--hover-tint); }
 @media (hover: hover) {
-  .lib-page .lib-card:is(:hover, :focus-visible) { background-size: 100% 100%; color: #f7f1e1; }
-  .lib-page .lib-card:is(:hover, :focus-visible) :is(strong, .lib-latin) { color: #f7f1e1; }
-  .lib-page .lib-card:is(:hover, :focus-visible) .lib-tag { color: #ffc2b5; }
+  .lib-page .lib-card:is(:hover, :focus-visible) { --r: 500px; border-color: #9db8a4; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .lib-page .lib-card { transition: background-size .45s var(--ease-out), color .3s, transform .45s var(--ease-out), box-shadow .45s; }
-  .lib-page .lib-card strong { transition: color .3s, transform .35s var(--ease-out); }
+  .lib-page .lib-card { transition: --r .65s cubic-bezier(.4, 0, .2, 1), transform .25s ease-out, box-shadow .45s, border-color .3s; }
 }
 
 /* ========== popup layout ========== */
@@ -251,19 +245,8 @@
   .lib-dialog .pop-head #dImage:hover { scale: 1.05; }
   .pop-panel > * { animation: lib-rise .45s var(--ease-out) both; }
 }
-/* ========== card hover: a sprig grows in the corner ========== */
-.lib-page .lib-card strong { align-self: flex-start; padding-right: 0; margin-right: 30px; background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat; }
-.lib-page .lib-card::after { content: ""; position: absolute; right: 8px; bottom: 0; width: 64px; height: 84px; pointer-events: none; transform: scale(0); transform-origin: 50% 100%; opacity: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 84'%3E%3Cpath d='M32 84C30 60 36 40 32 14' fill='none' stroke='%233a6b58' stroke-width='2.5'/%3E%3Cpath fill='%235f9470' d='M32 62C16 64 8 54 6 44C22 42 30 50 32 62ZM33 46C48 48 57 38 59 27C43 26 35 34 33 46ZM32 30C20 29 15 21 14 12C26 12 31 20 32 30ZM32 16C28 8 32 2 38 0C42 8 38 14 32 16Z'/%3E%3C/svg%3E") center / contain no-repeat; }
-@media (hover: hover) {
-  .lib-page .lib-card:is(:hover, :focus-visible) strong { background-size: 100% 2px; }
-  .lib-page .lib-card:is(:hover, :focus-visible)::after { transform: scale(1); opacity: .9; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .lib-page .lib-card strong { transition: background-size .45s var(--ease-out); }
-  .lib-page .lib-card::after { transition: transform .55s cubic-bezier(.3,1.6,.5,1), opacity .25s; }
-  .lib-page .lib-card:hover::after { animation: pt-nod 2.4s ease-in-out .55s infinite alternate; }
-}
-@keyframes pt-nod { to { rotate: 8deg; } }
+/* star sits beside long names */
+.lib-page .lib-card strong { padding-right: 0; margin-right: 30px; }
 
 /* ========== lock the page behind the popup ========== */
 html:has(.lib-page) { scrollbar-gutter: stable; }

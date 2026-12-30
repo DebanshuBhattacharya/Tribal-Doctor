@@ -149,6 +149,32 @@
         .join(" ").toLowerCase().includes(q)));
   }
 
+  // The hover colour starts where the pointer enters and drains to where it leaves.
+  // With a mouse, the card also leans towards the pointer.
+  function hover(card) {
+    const at = (e) => {
+      const box = card.getBoundingClientRect();
+      return { x: e.clientX - box.left, y: e.clientY - box.top, w: box.width, h: box.height };
+    };
+    const origin = (e) => {
+      const { x, y } = at(e);
+      card.style.setProperty("--mx", `${x}px`);
+      card.style.setProperty("--my", `${y}px`);
+    };
+    card.addEventListener("pointerenter", origin);
+    card.addEventListener("pointerleave", (e) => {
+      origin(e);
+      card.style.removeProperty("--tx");
+      card.style.removeProperty("--ty");
+    });
+    card.addEventListener("pointermove", (e) => {
+      if (!motion || e.pointerType !== "mouse") return;
+      const { x, y, w, h } = at(e);
+      card.style.setProperty("--tx", `${(0.5 - y / h) * 8}deg`);
+      card.style.setProperty("--ty", `${(x / w - 0.5) * 8}deg`);
+    });
+  }
+
   // Cards before index `still` are already on screen, so they are not animated again.
   function render(still = 0) {
     if (reveal) reveal.disconnect();
@@ -162,6 +188,7 @@
       card.append(el("strong", "", p.english_name), el("span", "lib-latin", p.scientific_name), el("span", "", p.hindi_name || ""));
       if (TOXIC.has(p.scientific_name)) card.append(el("span", "lib-tag", "Poisonous"));
       card.addEventListener("click", () => open(p, card));
+      hover(card);
       if (note(p)) card.append(el("span", "lib-notes", "Study notes"));
       const cell = el("div", "lib-cell", "");
       const star = el("button", "lib-star", "");
