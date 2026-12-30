@@ -1775,3 +1775,33 @@ html {
 html::-webkit-scrollbar {
   display: none; /* Chrome, Edge, Safari */
 }
+/* ---------- Progress bar ---------- */
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(360px, 100%);
+  margin-top: 16px;
+}
+.progress-track {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--sage);
+}
+#progressFill {
+  display: block;
+  height: 100%;
+  background: var(--forest);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+#progressText {
+  min-width: 4ch;
+  text-align: right;
+  font: 600 14px var(--sans);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}

@@ -413,6 +413,34 @@ function stopStatus() {
   statusTimer = null;
 }
 
+/* Progress bar. The backend doesn't report progress, so this is an estimate:
+   it slows as it nears 95% and only reaches 100% when the answer arrives. */
+const progressBar = $("#progressBar");
+const progressFill = $("#progressFill");
+const progressText = $("#progressText");
+let progressTimer = null;
+
+function setProgress(value) {
+  const percent = Math.round(value);
+  progressFill.style.transform = `scaleX(${percent / 100})`;
+  progressText.textContent = `${percent}%`;
+  progressBar.setAttribute("aria-valuenow", String(percent));
+}
+
+function startProgress() {
+  const start = performance.now();
+  clearInterval(progressTimer);
+  setProgress(0);
+  progressTimer = setInterval(() => {
+    setProgress(95 * (1 - Math.exp(-(performance.now() - start) / 4000)));
+  }, 150);
+}
+
+function stopProgress() {
+  clearInterval(progressTimer);
+  progressTimer = null;
+}
+
 /* ==========================================================================
    3. Choosing a photo (click, keyboard or drag and drop)
    ========================================================================== */
@@ -467,6 +495,7 @@ async function handle(file) {
     await showStage();
     setState("loading");
     startStatus();
+    startProgress();
 
     let outcome;
     try {
@@ -477,6 +506,11 @@ async function handle(file) {
     }
 
     stopStatus();
+    stopProgress();
+    if (!outcome.error) {
+      setProgress(100);
+      await wait(400); // let the full bar be seen
+    }
     ping();
 
     if (outcome.error) {

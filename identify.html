@@ -256,7 +256,10 @@
         <div id="panel">
           <div id="loading" role="status" aria-live="polite">
             <p id="status">Reading the leaf's shape</p>
-            <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="progress">
+              <div id="progressBar" class="progress-track" role="progressbar" aria-label="Identification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div>
+              <span id="progressText" aria-hidden="true">0%</span>
+            </div>
           </div>
 
           <div id="results" aria-live="polite"></div>
