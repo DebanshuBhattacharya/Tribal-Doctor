@@ -1,0 +1,315 @@
+{
+ "plants": [
+  {
+   "scientific": "Ocimum tenuiflorum",
+   "common": "Tulsi",
+   "family": "Lamiaceae",
+   "part": "Leaf",
+   "constituents": "Eugenol, ursolic acid, rosmarinic acid",
+   "group": "Volatile oil and phenolics",
+   "use": "Cough and colds",
+   "caution": "May add to the effect of blood-thinning or sugar-lowering medicines"
+  },
+  {
+   "scientific": "Azadirachta indica",
+   "common": "Neem",
+   "family": "Meliaceae",
+   "part": "Leaf, bark, seed oil",
+   "constituents": "Azadirachtin, nimbin, nimbidin",
+   "group": "Triterpenoid",
+   "use": "Skin complaints",
+   "caution": "Swallowed seed oil has poisoned children"
+  },
+  {
+   "scientific": "Withania somnifera",
+   "common": "Ashwagandha",
+   "family": "Solanaceae",
+   "part": "Root",
+   "constituents": "Withaferin A, withanolide A",
+   "group": "Steroidal lactone",
+   "use": "Tonic for stress and weakness",
+   "caution": "Avoid in pregnancy; may add to sedatives; liver injury has been reported"
+  },
+  {
+   "scientific": "Curcuma longa",
+   "common": "Turmeric",
+   "family": "Zingiberaceae",
+   "part": "Rhizome",
+   "constituents": "Curcumin, turmerone",
+   "group": "Phenolic",
+   "use": "Inflammation and wounds",
+   "caution": "Concentrated extracts may affect blood thinners"
+  },
+  {
+   "scientific": "Zingiber officinale",
+   "common": "Ginger",
+   "family": "Zingiberaceae",
+   "part": "Rhizome",
+   "constituents": "Gingerols, shogaols, zingiberene",
+   "group": "Volatile oil and phenolics",
+   "use": "Nausea and digestion",
+   "caution": "Take care with blood thinners"
+  },
+  {
+   "scientific": "Rauvolfia serpentina",
+   "common": "Sarpagandha",
+   "family": "Apocynaceae",
+   "part": "Root",
+   "constituents": "Reserpine, ajmaline, serpentine",
+   "group": "Alkaloid",
+   "use": "High blood pressure",
+   "caution": "Can cause depression; trade is regulated under CITES Appendix II"
+  },
+  {
+   "scientific": "Catharanthus roseus",
+   "common": "Sadabahar",
+   "family": "Apocynaceae",
+   "part": "Leaf, root",
+   "constituents": "Vincristine, vinblastine, ajmalicine",
+   "group": "Alkaloid",
+   "use": "Source of anticancer drugs",
+   "caution": "Toxic; never self-medicate"
+  },
+  {
+   "scientific": "Tinospora cordifolia",
+   "common": "Giloy",
+   "family": "Menispermaceae",
+   "part": "Stem",
+   "constituents": "Tinosporaside, cordifolioside A, berberine",
+   "group": "Glycosides and alkaloids",
+   "use": "Fevers",
+   "caution": "Liver injury has been reported"
+  },
+  {
+   "scientific": "Phyllanthus emblica",
+   "common": "Amla",
+   "family": "Phyllanthaceae",
+   "part": "Fruit",
+   "constituents": "Emblicanin A and B, gallic acid",
+   "group": "Tannin",
+   "use": "Tonic and digestion",
+   "caution": "May add to sugar-lowering medicines"
+  },
+  {
+   "scientific": "Terminalia chebula",
+   "common": "Haritaki",
+   "family": "Combretaceae",
+   "part": "Fruit",
+   "constituents": "Chebulagic acid, chebulinic acid",
+   "group": "Tannin",
+   "use": "Constipation and digestion",
+   "caution": "Avoid in pregnancy"
+  },
+  {
+   "scientific": "Terminalia bellirica",
+   "common": "Baheda",
+   "family": "Combretaceae",
+   "part": "Fruit",
+   "constituents": "Gallic acid, ellagic acid",
+   "group": "Tannin",
+   "use": "Cough and digestion",
+   "caution": "Limited safety data in pregnancy"
+  },
+  {
+   "scientific": "Terminalia arjuna",
+   "common": "Arjuna",
+   "family": "Combretaceae",
+   "part": "Bark",
+   "constituents": "Arjunolic acid, arjunetin",
+   "group": "Triterpenoid",
+   "use": "Heart tonic",
+   "caution": "Do not combine with heart medicines without a doctor"
+  },
+  {
+   "scientific": "Bacopa monnieri",
+   "common": "Brahmi",
+   "family": "Plantaginaceae",
+   "part": "Whole plant",
+   "constituents": "Bacoside A, bacopaside I",
+   "group": "Saponin",
+   "use": "Memory",
+   "caution": "May upset the stomach"
+  },
+  {
+   "scientific": "Centella asiatica",
+   "common": "Gotu kola",
+   "family": "Apiaceae",
+   "part": "Leaf, whole plant",
+   "constituents": "Asiaticoside, madecassoside",
+   "group": "Saponin",
+   "use": "Wound healing",
+   "caution": "Rare reports of liver injury"
+  },
+  {
+   "scientific": "Andrographis paniculata",
+   "common": "Kalmegh",
+   "family": "Acanthaceae",
+   "part": "Aerial parts",
+   "constituents": "Andrographolide, neoandrographolide",
+   "group": "Diterpenoid",
+   "use": "Fever and colds",
+   "caution": "Avoid in pregnancy; allergic reactions occur"
+  },
+  {
+   "scientific": "Justicia adhatoda",
+   "common": "Adusa (Vasaka)",
+   "family": "Acanthaceae",
+   "part": "Leaf",
+   "constituents": "Vasicine, vasicinone",
+   "group": "Alkaloid",
+   "use": "Cough and asthma",
+   "caution": "Avoid in pregnancy"
+  },
+  {
+   "scientific": "Glycyrrhiza glabra",
+   "common": "Mulethi",
+   "family": "Fabaceae",
+   "part": "Root",
+   "constituents": "Glycyrrhizin, liquiritin",
+   "group": "Saponin",
+   "use": "Cough and ulcers",
+   "caution": "Can raise blood pressure and lower potassium"
+  },
+  {
+   "scientific": "Senna alexandrina",
+   "common": "Senna",
+   "family": "Fabaceae",
+   "part": "Leaf, pod",
+   "constituents": "Sennoside A and B",
+   "group": "Anthraquinone glycoside",
+   "use": "Constipation",
+   "caution": "Not for long-term use"
+  },
+  {
+   "scientific": "Aloe vera",
+   "common": "Aloe",
+   "family": "Asphodelaceae",
+   "part": "Leaf gel and latex",
+   "constituents": "Aloin, acemannan",
+   "group": "Anthraquinone glycoside and polysaccharide",
+   "use": "Gel for burns, latex as a laxative",
+   "caution": "Latex can cause cramps; avoid it in pregnancy"
+  },
+  {
+   "scientific": "Plantago ovata",
+   "common": "Isabgol",
+   "family": "Plantaginaceae",
+   "part": "Seed husk",
+   "constituents": "Arabinoxylan",
+   "group": "Polysaccharide",
+   "use": "Constipation",
+   "caution": "Take with plenty of water; can delay absorption of medicines"
+  },
+  {
+   "scientific": "Piper longum",
+   "common": "Long pepper",
+   "family": "Piperaceae",
+   "part": "Fruit",
+   "constituents": "Piperine, piplartine",
+   "group": "Alkaloid",
+   "use": "Cough and digestion",
+   "caution": "Can change how medicines are absorbed"
+  },
+  {
+   "scientific": "Datura stramonium",
+   "common": "Datura",
+   "family": "Solanaceae",
+   "part": "Leaf, seed",
+   "constituents": "Hyoscyamine, hyoscine, atropine",
+   "group": "Alkaloid",
+   "use": "Historically for asthma",
+   "caution": "Highly poisonous"
+  },
+  {
+   "scientific": "Strychnos nux-vomica",
+   "common": "Kuchla",
+   "family": "Loganiaceae",
+   "part": "Seed",
+   "constituents": "Strychnine, brucine",
+   "group": "Alkaloid",
+   "use": "Source material of Nux vomica",
+   "caution": "Highly poisonous"
+  },
+  {
+   "scientific": "Aconitum ferox",
+   "common": "Indian aconite",
+   "family": "Ranunculaceae",
+   "part": "Root",
+   "constituents": "Aconitine, pseudaconitine",
+   "group": "Alkaloid",
+   "use": "Used only after processing in traditional systems",
+   "caution": "Extremely poisonous"
+  },
+  {
+   "scientific": "Nerium oleander",
+   "common": "Kaner",
+   "family": "Apocynaceae",
+   "part": "Leaf",
+   "constituents": "Oleandrin",
+   "group": "Cardiac glycoside",
+   "use": "Historically for skin complaints",
+   "caution": "Highly poisonous to the heart"
+  },
+  {
+   "scientific": "Gymnema sylvestre",
+   "common": "Gurmar",
+   "family": "Apocynaceae",
+   "part": "Leaf",
+   "constituents": "Gymnemic acids",
+   "group": "Saponin",
+   "use": "Blood sugar",
+   "caution": "Risk of low sugar with diabetes medicines"
+  },
+  {
+   "scientific": "Commiphora wightii",
+   "common": "Guggul",
+   "family": "Burseraceae",
+   "part": "Oleo-gum resin",
+   "constituents": "Guggulsterone E and Z",
+   "group": "Steroid",
+   "use": "Joint pain and blood lipids",
+   "caution": "Can interact with medicines; threatened in the wild"
+  },
+  {
+   "scientific": "Asparagus racemosus",
+   "common": "Shatavari",
+   "family": "Asparagaceae",
+   "part": "Root",
+   "constituents": "Shatavarin I and IV",
+   "group": "Saponin",
+   "use": "Tonic, including in lactation",
+   "caution": "Allergic reactions occur"
+  },
+  {
+   "scientific": "Swertia chirayita",
+   "common": "Chirata",
+   "family": "Gentianaceae",
+   "part": "Whole plant",
+   "constituents": "Amarogentin, swertiamarin, mangiferin",
+   "group": "Glycosides and xanthone",
+   "use": "Fever and as a bitter tonic",
+   "caution": "May add to sugar-lowering medicines"
+  },
+  {
+   "scientific": "Allium sativum",
+   "common": "Garlic",
+   "family": "Amaryllidaceae",
+   "part": "Bulb",
+   "constituents": "Alliin, allicin, ajoene",
+   "group": "Organosulfur",
+   "use": "Blood lipids",
+   "caution": "Can increase bleeding with blood thinners"
+  }
+ ],
+ "families": {
+  "Lamiaceae": "Square stem, opposite leaves, two-lipped flowers",
+  "Solanaceae": "Usually alternate leaves, persistent calyx, stamens joined to the petals",
+  "Fabaceae": "Fruit is usually a legume (pod); leaves often compound with stipules",
+  "Apocynaceae": "Often milky latex; petal lobes twisted in bud",
+  "Zingiberaceae": "Aromatic rhizome; one fertile stamen",
+  "Acanthaceae": "Opposite leaves, showy bracts, capsule that often bursts open",
+  "Combretaceae": "Woody plants; inferior ovary; one-seeded fruit",
+  "Apiaceae": "Flowers in umbels; fruit splits into two halves",
+  "Plantaginaceae": "A varied family; fruit is usually a capsule"
+ }
+}
