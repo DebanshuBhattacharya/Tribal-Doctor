@@ -712,7 +712,7 @@
         scrollTrigger: {
           trigger: hero,
           start: "top top",
-          end: wide ? "+=220%" : "+=180%",
+          end: wide ? "+=360%" : "+=300%",
           pin: true,
           scrub: 0.4,
           // the navbar's blur is costly to redraw over moving photos
@@ -742,6 +742,15 @@
         if (i === 0) zoom.fromTo(layer, { scale: 0.25 }, { scale: 1, duration: 0.65 }, 0.35);
         else zoom.to(layer, { scale: [4, 5, 6, 5, 6, 8, 9][i], duration: 0.65 }, 0.35);
       });
+      const invite = document.createElement("div");
+      invite.className = "zoom-invite";
+      invite.innerHTML = `
+        <h2>Where Nature Remembers</h2>
+        <p>Explore the plants, practices and traditions rooted in generations of knowledge.</p>`;
+      hero.append(invite);
+      zoom
+        .fromTo(invite, { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 0.95)
+        .to({}, { duration: 0.5 }); // pause before the next section
     }
 
     /* =========================== STORY (horizontal editorial canvas) =========================== */

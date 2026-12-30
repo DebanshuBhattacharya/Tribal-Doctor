@@ -25,10 +25,10 @@
         <div class="cart-item-info">
           <a href="product.html?id=${product.id}"><h4>${product.name}</h4></a>
           <p class="cart-item-price">${formatPrice(product.price)} each</p>
-          <button type="button" class="cart-item-remove" data-remove="${product.id}">Remove</button>
+          <button type="button" class="cart-item-remove" data-remove="${product.id}" aria-label="Hold to remove ${product.name}">Remove</button>
         </div>
         <div class="cart-item-qty">
-          <button type="button" data-decrease="${product.id}" aria-label="Decrease quantity">−</button>
+          <button type="button" data-decrease="${product.id}" aria-label="Decrease quantity" ${item.quantity <= 1 ? "disabled" : ""}>−</button>
           <span>${item.quantity}</span>
           <button type="button" data-increase="${product.id}" aria-label="Increase quantity">+</button>
         </div>
@@ -90,7 +90,53 @@
       btn.addEventListener("click", () => changeQuantity(btn.dataset.decrease, -1));
     });
     cartRoot.querySelectorAll("[data-remove]").forEach((btn) => {
-      btn.addEventListener("click", () => removeItem(btn.dataset.remove));
+      holdToRemove(btn);
+    });
+  }
+
+  const HOLD_MS = 1000; // keep in step with the fill transition in cart.css
+
+  function holdToRemove(btn) {
+    let timer = null;
+    const start = () => {
+      if (timer) return;
+      btn.classList.add("is-holding");
+      timer = setTimeout(() => removeItem(btn.dataset.remove), HOLD_MS);
+    };
+    const cancel = () => {
+      clearTimeout(timer);
+      timer = null;
+      btn.classList.remove("is-holding");
+    };
+
+    // a quick tap shakes the button, a reminder to keep holding
+    btn.addEventListener("pointerup", () => {
+      if (!timer || !btn.animate) return;
+      btn.animate(
+        [0, -6, 6, -4, 4, 0].map((x) => ({ transform: `translateX(${x}px)` })),
+        { duration: 350 },
+      );
+    });
+    btn.addEventListener("pointerdown", (e) => {
+      if (e.button === 0) start();
+    });
+    ["pointerup", "pointerleave", "pointercancel", "keyup", "blur"].forEach((type) =>
+      btn.addEventListener(type, cancel),
+    );
+    // keyboard: hold Enter or Space
+    btn.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      if (!e.repeat) start();
+    });
+    // no long-press menu on phones
+    btn.addEventListener("contextmenu", (e) => e.preventDefault());
+    // screen readers can't hold, so they activate twice instead
+    btn.addEventListener("click", (e) => {
+      if (e.detail !== 0) return;
+      if (btn.dataset.armed) return removeItem(btn.dataset.remove);
+      btn.dataset.armed = "true";
+      btn.setAttribute("aria-label", "Activate again to remove");
     });
   }
 
@@ -110,7 +156,36 @@
   function removeItem(id) {
     const cart = getCart().filter((i) => i.id !== id);
     saveCart(cart);
-    render();
+
+    const row = [...cartRoot.querySelectorAll(".cart-item")].find(
+      (el) => el.dataset.id === String(id),
+    );
+    if (!row || !row.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      render();
+      return;
+    }
+
+    row.style.pointerEvents = "none";
+    row.style.overflow = "hidden";
+    const height = `${row.offsetHeight}px`;
+    const exit = row.animate(
+      [
+        { height, opacity: 1, transform: "none" },
+        { height, opacity: 0, transform: "translateX(-60%) rotate(-3deg)", offset: 0.6 },
+        {
+          height: "0px",
+          opacity: 0,
+          transform: "translateX(-60%) rotate(-3deg)",
+          paddingTop: 0,
+          paddingBottom: 0,
+          borderTopWidth: 0,
+          borderBottomWidth: 0,
+          marginBottom: "-16px", // the list gap
+        },
+      ],
+      { duration: 600, easing: "ease-in-out", fill: "forwards" },
+    );
+    exit.onfinish = render;
   }
 
   /* mobile menu */

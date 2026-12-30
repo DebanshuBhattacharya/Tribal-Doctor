@@ -124,7 +124,7 @@
               <circle cx="9" cy="20" r="1" fill="currentColor" />
               <circle cx="17" cy="20" r="1" fill="currentColor" />
             </svg>
-            <span class="cart-count">0</span>
+            <span class="cart-count" data-cart-count>0</span>
           </a>
           <button
             class="hamburger"
@@ -1401,7 +1401,7 @@
           <div class="community-collage">
             <figure class="cc-item cc-a" data-cc>
               <img
-                src="https://images.openai.com/static-rsc-4/IL1mRswI0qEGsyQdpfO6VxnvWfhs2aLux9iGqx-nHzX1Em1xa6u30i4Cy9L56cSuJjgxS8wzVgznVt8aw-wPeTjLuxUvSKcBNuLr7jfpubWdi8QImPKz4s649lkrml-SEsspSbKJXpnrPByHskqp6Mvdj8xJ_TBRgkSVJcJueAcUVmZQeMGO7od4B-IRXOMv?purpose=fullsize"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtJxRD5t9V1wdRBh-biW3s2KMlgrk0bBjWywhcaHb3rA&s=10"
                 alt="Community gathering forest herbs"
                 width="1200"
                 height="1500"
@@ -1412,7 +1412,7 @@
             </figure>
             <figure class="cc-item cc-b" data-cc>
               <img
-                src="https://images.openai.com/static-rsc-4/Wt35i-xKBEcahU9lFop4O45Q55FZ5D69-PyeBn6yJ9b4QN-8sa9HgVl4QgLhDQAMQmblfMaAkqo93Gxg7xwXZyhnkY6S5bA9USsGMpZOqfML6qgK6wheQOe3Nb9nO8NUaA3ie5k_OS7iumMWimbGOyG5tTXVyW2IsR_w8osFE_s?purpose=inline"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvyvXwbQpSSBoKlvV5PcDJIrbLw6ImOCji0Xas1KBJ8IT2Kkz3cebB4yU&s=10"
                 alt="Traditional craft and preparation of herbs"
                 width="900"
                 height="1200"
@@ -1423,7 +1423,7 @@
             </figure>
             <figure class="cc-item cc-c" data-cc>
               <img
-                src="https://images.openai.com/static-rsc-4/gM32G82YnW6UFIGoSOwnfnSxmIuzBJm-4c7v5SPQi9KqLgq7314m2VJutqkicTdcvrxinlEeA7SVdCr_dsyad7bsm7apbLE_JndTUUv2sXNcFS8aRn4bhdWmLzCMSJAB7i6GtX9rgWr2HskNd1O682Y8LNHi1BZDNg27mASewrc?purpose=inline"
+                src="https://images.openai.com/static-rsc-4/xf02KT5A3SlLsc0GbcoOu8LFKSqk2CToc8cCwZLebMWM-TRA0V5Ut6IInIfKbA84IF30nS-jPmKAiTRlnBIBGfWbbDeFwypyOMtXOsWxY_LozvrHr9uzfH-GospdikR9b1DvFBi7uR4kU_dg9b-n1Ge0TdKf3EjXU5LL3zEf5FYKIKocWeluO2W-Hbbe6jwN?purpose=fullsize"
                 alt="Hands holding forest produce"
                 width="1200"
                 height="900"
@@ -1731,5 +1731,23 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="script.js"></script>
+
+    <!-- cart badge: data.js provides getCart(), the same one cart.js uses -->
+    <script src="data.js"></script>
+    <script>
+      (function () {
+        function showCartCount() {
+          var total = getCart().reduce(function (sum, item) {
+            return sum + (Number(item.quantity) || 0);
+          }, 0);
+          document.querySelectorAll("[data-cart-count]").forEach(function (el) {
+            el.textContent = total;
+          });
+        }
+        showCartCount();
+        window.addEventListener("pageshow", showCartCount); // Back button
+        window.addEventListener("storage", showCartCount); // other tabs
+      })();
+    </script>
   </body>
 </html>
