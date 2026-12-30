@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plant Library — Tribal Doctor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="page-transition.css" />
+    <script>
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches &&
+            (sessionStorage.getItem("td-page-transition") || (nav && nav.type === "back_forward")))
+          document.documentElement.classList.add("pt-arriving");
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="shop.css" />
+    <link rel="stylesheet" href="plants.css" />
+  </head>
+  <body class="lib-page">
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <header class="navbar" id="navbar">
+      <div class="navbar-inner">
+        <a href="index.html" class="logo" aria-label="Tribal Doctor home"><span class="logo-text">TRIBAL DOCTOR</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="syllabus.html" class="nav-link" data-nav-link><span>Syllabus</span></a>
+          <a href="plants.html" class="nav-link active" aria-current="page"><span>Explore Plants</span></a>
+          <a href="knowledge.html" class="nav-link"><span>Knowledge</span></a>
+          <a href="communities.html" class="nav-link"><span>Communities</span></a>
+        </nav>
+        <div class="nav-actions">
+          <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <nav class="mobile-menu-links" aria-label="Mobile">
+        <a href="syllabus.html">Syllabus</a>
+        <a href="plants.html">Explore Plants</a>
+        <a href="knowledge.html">Knowledge</a>
+        <a href="communities.html">Communities</a>
+      </nav>
+    </div>
+
+    <main>
+      <div class="page-head">
+        <p class="eyebrow is-in">Plant library</p>
+        <h1 aria-label="Learn the plants around you."><span aria-hidden="true">Learn</span> <span aria-hidden="true">the</span> <span aria-hidden="true">plants</span> <em aria-hidden="true">around</em> <em aria-hidden="true">you.</em></h1>
+        <p>Search by English, Hindi or scientific name. For learning only, not medical advice. Never taste or use a plant because an app identified it.</p>
+      </div>
+
+      <div class="container">
+        <div class="lib-controls">
+          <input type="search" id="search" class="lib-search" placeholder="Search plants… e.g. Neem, तुलसी, Withania" aria-label="Search plants" />
+          <label class="lib-toggle"><input type="checkbox" id="toxicOnly" /> Poisonous only</label>
+          <a href="identify.html" class="btn btn-primary">Identify a plant</a>
+        </div>
+        <div class="lib-controls lib-filters">
+          <select id="fFamily" class="shop-select" aria-label="Family"><option value="">All families</option></select>
+          <select id="fGroup" class="shop-select" aria-label="Chemical class"><option value="">All chemical classes</option></select>
+          <select id="fPart" class="shop-select" aria-label="Part used"><option value="">Any part used</option></select>
+          <label class="lib-toggle"><input type="checkbox" id="notesOnly" /> Has study notes</label>
+          <label class="lib-toggle"><input type="checkbox" id="listOnly" /> <span id="listLabel">My study list (0)</span></label>
+          <button type="button" class="btn btn-outline" id="quizList" disabled>Quiz my list</button>
+        </div>
+        <p class="lib-source">Family, class and part filters cover only plants with study notes. Notes are a draft, not yet checked by faculty.</p>
+        <div class="lib-letters" id="letters" role="group" aria-label="Filter by first letter of English name"></div>
+        <p class="lib-count" id="count" aria-live="polite">Loading plants…</p>
+        <div class="lib-grid" id="grid"></div>
+        <button class="btn btn-outline lib-more" id="more" hidden>Show more</button>
+      </div>
+    </main>
+
+    <dialog class="lib-dialog" id="dialog" aria-labelledby="dName">
+      <button class="lib-close" id="close" aria-label="Close">×</button>
+      <div class="info">
+        <h2 id="dName"></h2>
+        <p class="lib-latin" id="dLatin"></p>
+        <img id="dImage" alt="" hidden />
+        <p id="dHindi" lang="hi"></p>
+        <p class="lib-aliases" id="dAliases"></p>
+        <p class="lib-warning" id="dToxic" hidden><strong>Poisonous.</strong> Do not taste or prepare this plant. Handle only with a teacher or expert.</p>
+        <p class="lib-note" id="dHerb" hidden>This herb is in our medicine interaction data. <a href="scan-medicine.html">Check a medicine</a></p>
+        <button type="button" class="btn btn-outline" id="dStar" aria-pressed="false">☆ Add to my study list</button>
+        <section id="dNotes" hidden>
+          <h3>Study notes <small>draft, check with your textbook</small></h3>
+          <dl id="dFacts"></dl>
+        </section>
+        <p id="dText"></p>
+        <a id="dWiki" target="_blank" rel="noopener">Search Wikipedia</a>
+        <p class="lib-source">Know something about this plant? <a href="communities.html">Share it with the community</a>.</p>
+      </div>
+    </dialog>
+
+    <dialog class="lib-dialog" id="quiz" aria-label="Study list quiz">
+      <button type="button" class="lib-close" id="quizClose" aria-label="Close quiz">×</button>
+      <div class="info" id="quizBody" aria-live="polite"></div>
+    </dialog>
+
+    <footer class="footer">
+      <div class="footer-bottom">
+        <span>© 2026 Tribal Doctor</span>
+        <span>Made with respect for knowledge, communities and biodiversity.</span>
+      </div>
+    </footer>
+
+    <script src="page-transition.js"></script>
+    <script src="plants.js"></script>
+  </body>
+</html>
