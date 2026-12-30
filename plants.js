@@ -580,11 +580,43 @@ ${text(130, fit(p.english_name, 30), p.english_name)}${text(166, fit(p.scientifi
   $("more").addEventListener("click", () => { const still = shown; shown += PAGE; render(still); });
   $("close").addEventListener("click", closeDetails);
 
-  $("hamburger").addEventListener("click", () => {
-    const isOpen = $("mobileMenu").classList.toggle("open");
-    document.body.classList.toggle("menu-open", isOpen);
-    $("hamburger").setAttribute("aria-expanded", String(isOpen));
+  // ---------- navbar and mobile menu, behaving as on the shop page ----------
+  const navbar = $("navbar"), menu = $("mobileMenu"), burger = $("hamburger");
+  let lastY = scrollY, queued = false;
+  const updateNavbar = () => {
+    const y = scrollY;
+    navbar.classList.toggle("scrolled", y > 40);
+    if (y <= 40 || y < lastY) navbar.classList.remove("nav-hidden"); // at the top, or scrolling up
+    else if (y > lastY && y > 100) navbar.classList.add("nav-hidden"); // scrolling down
+    lastY = y;
+    queued = false;
+  };
+  addEventListener("scroll", () => {
+    if (!queued) requestAnimationFrame(updateNavbar);
+    queued = true;
+  }, { passive: true });
+  updateNavbar();
+
+  const setMenu = (open) => {
+    menu.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    document.body.style.overflow = open ? "hidden" : "";
+  };
+  burger.addEventListener("click", () => {
+    const open = !menu.classList.contains("open");
+    setMenu(open);
+    if (open && motion && window.gsap) {
+      gsap.fromTo(menu.querySelectorAll(".mobile-menu-links a, .mobile-menu-footer span"), { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out", stagger: 0.07, delay: 0.12, clearProps: "transform,opacity" });
+    }
   });
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("open")) setMenu(false); });
+  matchMedia("(min-width: 769px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+
+  // the capsule settles in from above
+  if (motion && window.gsap) gsap.from(".navbar-inner", { y: -26, opacity: 0, duration: 1, ease: "power3.out", delay: 0.1, clearProps: "transform,opacity" });
 
   ["All", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].forEach((name) => {
     const b = el("button", "", name);
