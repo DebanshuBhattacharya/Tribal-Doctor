@@ -1,0 +1,138 @@
+TRIBAL DOCTOR — BACKEND AND TESTING COMMANDS
+=============================================
+
+PROJECT FOLDERS
+---------------
+Website project:
+E:\Web Development\Tribal Doctor
+
+Android project:
+E:\Web Development\Tribal-Doctor
+
+Shared backend folder (used by BOTH projects):
+E:\Web Development\Tribal Doctor\backend
+
+IMPORTANT:
+The backend is started from the shared backend folder above.
+Do not start two backend servers on port 8000 at the same time.
+
+
+1. WEBSITE TESTING
+------------------
+
+Open PowerShell / VS Code Terminal 1.
+
+Run these commands ONE AT A TIME:
+
+cd "E:\Web Development\Tribal Doctor\backend"
+
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+
+Wait for the server to start. Keep this terminal open.
+
+Now open the website in your browser as you normally do.
+
+For website testing:
+- ADB is NOT required.
+- USB connection is NOT required.
+
+
+2. ANDROID APP TESTING
+----------------------
+
+TERMINAL 1 — START THE BACKEND
+
+Open PowerShell / VS Code Terminal 1.
+
+Run these commands ONE AT A TIME:
+
+cd "E:\Web Development\Tribal Doctor\backend"
+
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+
+Wait for the server to start. Keep Terminal 1 open.
+
+
+TERMINAL 2 — CONNECT YOUR PHONE USING ADB
+
+Connect your Android phone to the computer using a USB cable.
+Enable USB debugging on your phone and approve the debugging prompt.
+
+Open a SECOND PowerShell window (Terminal 2).
+
+Run this command:
+
+$adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
+
+Then check that ADB can detect your phone:
+
+& $adb devices
+
+Your phone should appear with the status:
+
+device
+
+If the status is "unauthorized", unlock your phone and approve the
+USB debugging prompt. Then run:
+
+& $adb devices
+
+TERMINAL 2 — FORWARD THE BACKEND CONNECTION
+
+After your phone is listed as "device", run:
+
+& $adb reverse tcp:8000 tcp:8000
+
+Keep Terminal 1 (backend) running.
+
+Now open the already-installed Tribal Doctor APK on your phone.
+
+
+3. QUICK REFERENCE
+------------------
+
+WEBSITE:
+Terminal 1:
+cd "E:\Web Development\Tribal Doctor\backend"
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+
+Then open the website in your browser.
+No ADB. No USB.
+
+ANDROID APP:
+Terminal 1:
+cd "E:\Web Development\Tribal Doctor\backend"
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+
+Terminal 2:
+$adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
+& $adb devices
+& $adb reverse tcp:8000 tcp:8000
+
+Then open the Tribal Doctor APK on your phone.
+
+
+4. IMPORTANT NOTES
+------------------
+
+- Both projects use the SAME backend folder:
+  E:\Web Development\Tribal Doctor\backend
+
+- The Android project folder is NOT the backend folder.
+  The Android project is:
+  E:\Web Development\Tribal-Doctor
+
+- Start the backend only once. If it is already running on port 8000,
+  do not start another copy.
+
+- Keep the backend terminal open while testing.
+
+- For Android testing, keep the phone connected by USB and run the
+  ADB reverse command.
+
+- If you disconnect the phone, restart ADB, or reconnect the device,
+  check it again with "& $adb devices" and rerun:
+  & $adb reverse tcp:8000 tcp:8000
+
+- No APK rebuild is needed for routine testing against the already-
+  installed app, provided the app's code/configuration has not changed.
